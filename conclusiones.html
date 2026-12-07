@@ -205,10 +205,10 @@ const COMP={
   act:['dibujar mapas de su barrio señalando lugares importantes','participar en acciones de reciclaje en casa y en el colegio','comparar mapas físicos y políticos de su región','elaborar un plan familiar de prevención ante riesgos'],
   fam:['practicar con él o ella el reciclaje en el hogar','salir a conocer y cuidar espacios de la comunidad','revisar juntos mapas del Perú y de su región']},
  ident:{name:'Construye su identidad',
-  skills:['reconocer sus cualidades, emociones y logros','expresar sus emociones de manera adecuada','valorar su historia familiar y cultural','actuar con autonomía y asumir responsabilidades','respetar las diferencias de sus compañeros'],
+  skills:['reconocer sus cualidades, emociones y avances','expresar sus emociones de manera adecuada','valorar su historia familiar y cultural','actuar con autonomía y asumir responsabilidades','respetar las diferencias de sus compañeros'],
   hard:['reconocer y regular sus emociones','asumir sus responsabilidades','valorar las diferencias de los demás','expresar lo que siente de manera respetuosa'],
-  act:['anotar cada día una emoción y cómo la manejó','asumir una responsabilidad fija en el aula','reconocer en voz alta un logro y una meta personal','dialogar sobre sus decisiones con ayuda del tutor'],
-  fam:['conversar a diario con él o ella sobre sus emociones','asignarle responsabilidades pequeñas en casa','reconocer sus esfuerzos y logros con palabras de aliento']},
+  act:['anotar cada día una emoción y cómo la manejó','asumir una responsabilidad fija en el aula','reconocer en voz alta un avance y una meta personal','dialogar sobre sus decisiones con ayuda del tutor'],
+  fam:['conversar a diario con él o ella sobre sus emociones','asignarle responsabilidades pequeñas en casa','reconocer sus esfuerzos y avances con palabras de aliento']},
  convive:{name:'Convive y participa democráticamente en la búsqueda del bien común',
   skills:['respetar las normas de convivencia del aula','trabajar en equipo escuchando otras opiniones','resolver conflictos mediante el diálogo','participar en acuerdos y asumir sus responsabilidades','proponer acciones para el bien común'],
   hard:['respetar las normas de convivencia','trabajar en equipo con tolerancia','resolver conflictos sin agresión','asumir los acuerdos tomados'],
@@ -440,55 +440,51 @@ function trendOf(weeks){
 }
 function trendKey(st){ return trendOf(st.weeks||[])||'stable'; }
 
-// 1) LOGRO concreto
+// Cada conclusión contiene, sin etiquetas: UN avance concreto + UNA dificultad + UNA sugerencia práctica para casa.
+// 1) Avance concreto (sin escribir la palabra «logro»)
 const OPEN={
- AD:['Demuestra un desempeño destacado al {sk}','Evidencia un logro sobresaliente: logra {sk}','Supera lo esperado, pues logra {sk}','Destaca por su capacidad para {sk}','Alcanza un nivel destacado al {sk}'],
+ AD:['Demuestra un desempeño destacado al {sk}','Evidencia un dominio sobresaliente al {sk}','Supera lo esperado, pues logra {sk}','Destaca por su capacidad para {sk}','Alcanza un nivel excelente al {sk}'],
  A:['Logra {sk}, como se espera para su grado','Alcanza el nivel esperado al {sk}','Evidencia un buen dominio al {sk}','Demuestra capacidad para {sk}','Cumple lo previsto en el bimestre al {sk}'],
- B:['Está en camino de lograr {sk}','Muestra avances al {sk}, aunque aún en proceso','Logra parcialmente {sk}','Se acerca al nivel esperado al {sk}','Va desarrollando su capacidad para {sk}'],
- C:['Inicia el desarrollo de la competencia: apenas logra {sk}','Muestra un progreso inicial al {sk}','Se encuentra en inicio: requiere apoyo para {sk}','Presenta un avance mínimo al {sk}','Está empezando a lograr {sk}, con ayuda del docente']
+ B:['Ha avanzado en su capacidad para {sk}','Muestra progreso al {sk}','Logra parcialmente {sk}','Se acerca al nivel esperado al {sk}','Va desarrollando su capacidad para {sk}'],
+ C:['Comienza a {sk}, con ayuda del docente','Muestra un primer avance al {sk}','Ha empezado a {sk}, aunque con apoyo','Presenta un avance inicial al {sk}','Logra, con ayuda, {sk}']
 };
-// 2) DETALLE de desempeño / dificultad según nota y tendencia
+// 2) Una dificultad, según la nota y la tendencia de sus notas semanales (sin escribir la palabra «dificultad»)
 const DET={
- up:{hi:['sus notas semanales fueron mejorando y ahora muestra solidez al {sk2}','mejoró progresivamente a lo largo del bimestre y ya demuestra seguridad al {sk2}','su rendimiento creció semana a semana, lo que se refleja en su capacidad para {sk2}'],
-     lo:['sus notas fueron mejorando semana a semana, aunque aún le cuesta {hard}','mostró avances durante el bimestre, pero todavía presenta dificultad para {hard}','mejoró en las últimas semanas; sin embargo, necesita apoyo para {hard}']},
- down:{hi:['sus notas bajaron en las últimas semanas, por lo que debe cuidar su constancia al {sk2}','bajó ligeramente su rendimiento al final del bimestre; conviene que mantenga su ritmo al {sk2}'],
-     lo:['sus notas bajaron en las últimas semanas y presenta dificultad para {hard}','disminuyó su rendimiento al final del bimestre y necesita apoyo para {hard}','sus resultados decayeron en las últimas semanas, y aún le cuesta {hard}']},
- irregular:{hi:['sus resultados alternaron semanas sobresalientes con otras más bajas; debe sostener su nivel al {sk2}','su rendimiento fue variable, aunque en sus mejores semanas demuestra solvencia al {sk2}'],
-     lo:['sus resultados fueron variables de una semana a otra y aún le cuesta {hard}','alternó semanas de buen desempeño con otras de bajo logro y presenta dificultad para {hard}','su rendimiento fue irregular y necesita apoyo para {hard}']},
- stable:{hi:['mantuvo un nivel sostenido durante el bimestre y demuestra solvencia al {sk2}','sus notas se mantuvieron firmes a lo largo del bimestre, con dominio al {sk2}','fue constante en sus evaluaciones semanales y muestra seguridad al {sk2}'],
-     lo:['sus notas se mantuvieron en un nivel similar y aún le cuesta {hard}','no mostró cambios notorios en el bimestre y presenta dificultad para {hard}','su rendimiento se mantuvo sin avances claros y necesita apoyo para {hard}']}
+ up:{hi:['sus notas fueron mejorando semana a semana, aunque aún puede afianzar su capacidad para {hard}','mejoró progresivamente durante el bimestre; su aspecto por reforzar es {hard}','su rendimiento creció semana a semana, pero todavía necesita seguridad para {hard}'],
+     lo:['sus notas fueron mejorando semana a semana, aunque aún le cuesta {hard}','mostró avances durante el bimestre, pero todavía le resulta complicado {hard}','mejoró en las últimas semanas; sin embargo, necesita apoyo para {hard}']},
+ down:{hi:['sus notas bajaron en las últimas semanas y debe cuidar su constancia, sobre todo para {hard}','bajó ligeramente su rendimiento al final del bimestre; su aspecto por reforzar es {hard}'],
+     lo:['sus notas bajaron en las últimas semanas y le resulta complicado {hard}','disminuyó su rendimiento al final del bimestre y necesita apoyo para {hard}','sus resultados decayeron en las últimas semanas, y aún le cuesta {hard}']},
+ irregular:{hi:['sus resultados alternaron semanas sobresalientes con otras más bajas; debe afianzar su capacidad para {hard}','su rendimiento fue variable y aún puede reforzar su capacidad para {hard}'],
+     lo:['sus resultados fueron variables de una semana a otra y aún le cuesta {hard}','alternó semanas de buen desempeño con otras más bajas y le resulta complicado {hard}','su rendimiento fue irregular y necesita apoyo para {hard}']},
+ stable:{hi:['mantuvo un nivel sostenido durante el bimestre, aunque aún puede afianzar su capacidad para {hard}','fue constante en sus evaluaciones semanales; su aspecto por reforzar es {hard}','sus notas se mantuvieron firmes, pero todavía necesita seguridad para {hard}'],
+     lo:['sus notas se mantuvieron en un nivel similar y aún le cuesta {hard}','no mostró cambios notorios en el bimestre y le resulta complicado {hard}','su rendimiento se mantuvo sin avances claros y necesita apoyo para {hard}']}
 };
-const CONN=['','','','Además, ','Asimismo, ','En el bimestre, '];
+const CONN=['','','','Además, ','Asimismo, ','Por otro lado, '];
 const TAIL={
- AD:['',', lo que le permite asumir retos de mayor complejidad',', destacando entre sus compañeros',', con gran autonomía'],
- A:['',', aunque aún puede afianzar su capacidad para {hard}',', con posibilidad de alcanzar el nivel destacado',', con buen ritmo de trabajo'],
- B:['',', y con refuerzo puede alcanzar el nivel esperado',', pero con práctica constante puede mejorar',', lo que limita su avance'],
- C:['',', por lo que requiere acompañamiento cercano',', y necesita refuerzo constante para avanzar',', lo que dificulta su progreso']
+ AD:['',', sin dejar de destacar entre sus compañeros',', con gran autonomía'],
+ A:['',', con buen ritmo de trabajo',', con posibilidad de alcanzar el nivel destacado'],
+ B:['',', y con refuerzo puede alcanzar el nivel esperado',', pero con práctica constante puede mejorar'],
+ C:['',', por lo que requiere acompañamiento cercano',', por lo que requiere refuerzo constante para avanzar']
 };
 function tailPool(nivel,nota){
   const p=TAIL[nivel].slice();
   if(nivel==='A'&&nota>=16) p.push(', y está próximo a alcanzar el nivel destacado');
   if(nivel==='B'&&nota>=12.5) p.push(', y está próximo a alcanzar el nivel esperado');
   if(nivel==='C'&&nota<=7) p.push(', por lo que necesita apoyo permanente');
-  if(nivel==='A'&&nota<15) p.push(', aunque aún puede reforzar algunos aprendizajes');
   return p;
 }
-// 3) RECOMENDACIÓN práctica
-const RECA={
- AD:['Se sugiere {act} y plantearle retos de mayor complejidad.','Se recomienda proponerle desafíos adicionales y {act}.','Para seguir creciendo, se aconseja {act}.','Conviene {act} y animarle a apoyar a sus compañeros.','Se recomienda {act} y participar en proyectos del área.'],
- A:['Se recomienda {act} para consolidar lo aprendido.','Se sugiere {act} y mantener su constancia.','Para alcanzar el nivel destacado, se aconseja {act}.','Conviene {act} y reforzar los temas más difíciles.','Lo ideal es {act} con constancia.'],
- B:['Se recomienda {act} con acompañamiento del docente.','Es importante {act} y asistir a las sesiones de refuerzo.','Se sugiere {act} de forma constante para alcanzar el nivel esperado.','Conviene {act} y pedir ayuda cuando tenga dudas.','Lo ideal es {act} con regularidad.'],
- C:['Se requiere un plan de refuerzo: {act}, con apoyo permanente del docente.','Es necesario {act}, con seguimiento cercano.','Se recomienda {act} y trabajar con actividades graduadas desde lo más sencillo.','Es urgente {act}, con retroalimentación frecuente.','Se sugiere {act} en tutoría o en horario de refuerzo.']
-};
+// 3) Una sugerencia práctica para realizar en casa
 const RECF={
- AD:['En casa, conviene {fam} para seguir potenciando su talento.','Se invita a la familia a {fam}.','La familia puede {fam} y reconocer sus logros.'],
- A:['En casa, se sugiere {fam}.','Se invita a la familia a {fam} para consolidar su avance.','La familia puede {fam}.'],
- B:['La familia puede {fam} y reforzar lo trabajado en clase.','Se solicita a la familia {fam}.','En casa, es importante {fam}.'],
- C:['Se solicita a la familia {fam}.','En casa, se requiere {fam} con constancia.','El apoyo familiar es clave: se sugiere {fam}.']
+ AD:['En casa, conviene {fam} para seguir potenciando su talento.','Se invita a la familia a {fam}.','La familia puede {fam} para mantener su motivación.','Para casa, se sugiere {fam}.'],
+ A:['En casa, se sugiere {fam}.','Se invita a la familia a {fam} para consolidar su avance.','La familia puede {fam}.','Para casa, conviene {fam} con regularidad.'],
+ B:['La familia puede {fam} para reforzar lo trabajado en clase.','Se solicita a la familia {fam}.','En casa, es importante {fam}.','Para casa, se sugiere {fam} con constancia.'],
+ C:['Se solicita a la familia {fam} con constancia.','En casa, se requiere {fam} de forma frecuente.','El apoyo familiar es clave: se sugiere {fam}.','Para casa, es necesario {fam} con acompañamiento.']
 };
-const EXPO={
- hi:['Sus exposiciones y trabajos grupales confirman que sabe {sk3}.','En sus exposiciones y trabajos grupales, evidencia que logra {sk3}.'],
- lo:['En sus exposiciones y trabajos grupales, aún necesita apoyo para {sk3}.','En las exposiciones y trabajos grupales, todavía le cuesta {sk3}.']
+const CIERRE={
+ AD:['Así podrá seguir potenciando su talento en el siguiente bimestre.','Con ello se espera que continúe destacando en el siguiente bimestre.'],
+ A:['Así podrá consolidar lo aprendido y avanzar hacia el nivel destacado.','Con ello se espera que afiance sus aprendizajes en el siguiente bimestre.'],
+ B:['Así podrá acercarse al nivel esperado en el siguiente bimestre.','Con ello se espera que avance con mayor seguridad en el siguiente bimestre.'],
+ C:['Así podrá ir superando sus primeros obstáculos con el acompañamiento del docente.','Con ello se espera que avance paso a paso en el siguiente bimestre.']
 };
 
 function seedFor(name,course,ck,bim,tag,bump,salt){
@@ -498,16 +494,14 @@ function pickOther(rng,arr,not){ let v=pick(rng,arr),g=0; while(v===not&&g++<6) 
 
 function buildShort(cd,st,rng){
   const nivel=st.nivel||'B', hi=(nivel==='AD'||nivel==='A');
-  const sk=pick(rng,cd.skills), sk2=pickOther(rng,cd.skills,sk);
-  const v={sk,sk2,hard:pick(rng,cd.hard),act:pick(rng,cd.act),fam:pick(rng,cd.fam)};
+  const v={sk:pick(rng,cd.skills),hard:pick(rng,cd.hard),fam:pick(rng,cd.fam)};
   const s1=cap(fill(pick(rng,OPEN[nivel]),v))+'.';
   let det=pick(rng,DET[trendKey(st)][hi?'hi':'lo']);
   const conn=pick(rng,CONN);
   det=(conn?conn+det:cap(det))+pick(rng,tailPool(nivel,st.nota));
   const s2=cap(fill(det,v))+'.';
-  const r=rng();
-  const rec=(r<0.62)?pick(rng,RECA[nivel]):pick(rng,RECF[nivel]);
-  return [s1,s2,cap(fill(rec,v))].join(' ');
+  const s3=cap(fill(pick(rng,RECF[nivel]),v));
+  return [s1,s2,s3].join(' ');
 }
 // Redacción para SIAGIE: 315–340 caracteres (nunca más de 350). 'used' evita textos idénticos en un mismo curso/competencia.
 function genShort(course,ck,st,name,bim,bump,used){
@@ -523,23 +517,12 @@ function genShort(course,ck,st,name,bim,bump,used){
   if(used) used.add(best);
   return best;
 }
-// Versión completa (sin límite de caracteres)
+// Versión completa: mismas tres partes (avance, dificultad, sugerencia para casa) más una frase de cierre
 function genFull(course,ck,st,name,bim,bump,used){
-  const cd=compData(course,ck), nivel=st.nivel||'B', hi=(nivel==='AD'||nivel==='A'); let t='';
+  const cd=compData(course,ck), nivel=st.nivel||'B'; let t='';
   for(let salt=0;salt<40;salt++){
     const rng=mulberry32(seedFor(name,course,ck,bim,'f',bump,salt));
-    const sk=pick(rng,cd.skills), sk2=pickOther(rng,cd.skills,sk), sk3=pickOther(rng,cd.skills,sk2);
-    const v={sk,sk2,sk3,hard:pick(rng,cd.hard),act:pick(rng,cd.act),fam:pick(rng,cd.fam)};
-    const parts=[cap(fill(pick(rng,OPEN[nivel]),v))+'.'];
-    const conn=pick(rng,CONN); let det=pick(rng,DET[trendKey(st)][hi?'hi':'lo']);
-    det=(conn?conn+det:cap(det))+pick(rng,tailPool(nivel,st.nota));
-    parts.push(cap(fill(det,v))+'.');
-    if(st.expAvg!==null&&st.expAvg!==undefined){
-      const el=toLetter(st.expAvg); parts.push(fill(pick(rng,EXPO[(el==='AD'||el==='A')?'hi':'lo']),v));
-    }
-    parts.push(cap(fill(pick(rng,RECA[nivel]),v)));
-    parts.push(cap(fill(pick(rng,RECF[nivel]),v)));
-    t=parts.join(' ');
+    t=buildShort(cd,st,rng)+' '+pick(rng,CIERRE[nivel]);
     if(!used||!used.has(t)) break;
   }
   if(used) used.add(t);
@@ -601,7 +584,8 @@ function buildPrompt(d){
    'REGLAS OBLIGATORIAS:',
    '1. Devuelve ÚNICAMENTE el texto final de la conclusión: sin saludos, sin comillas, sin títulos, sin viñetas y sin explicaciones.',
    '2. Un solo párrafo en español pedagógico del MINEDU Perú, en tercera persona y sin mencionar el nombre del estudiante ni su género (usa verbos sin sujeto, por ejemplo "Logra...", "Necesita...").',
-   '3. Estructura: (a) logro concreto alcanzado en esa competencia; (b) detalle de su desempeño o de la dificultad identificada, según su nota y la tendencia de sus notas semanales; (c) una recomendación práctica y accionable para el estudiante o la familia.',
+   '3. Estructura, SIN ETIQUETAS: incluye exactamente UN avance concreto alcanzado en esa competencia, UNA dificultad o aspecto por reforzar (según su nota y la tendencia de sus notas semanales) y UNA sugerencia práctica para realizar en casa con la familia. Ni más ni menos de cada uno. Aunque el nivel sea AD, menciona un aspecto por afianzar.',
+   '3b. NO uses etiquetas, encabezados ni paréntesis como «Logro:», «Dificultad:», «Recomendación:» o «(dificultad)»: las tres ideas deben ir integradas en la redacción, como un párrafo corrido. Las palabras pueden aparecer solo si fluyen de forma natural en la oración.',
    '4. Habla solo de habilidades y desempeños propios de esa competencia en ese curso. No escribas el nombre de la competencia ni cites las notas numéricas. Evita frases genéricas válidas para cualquier área.',
    '5. Si el docente dio una indicación, inclúyela de forma natural.',
    '6. LONGITUD ESTRICTA: entre 315 y 340 caracteres contando espacios y signos (nunca más de 350).'
@@ -613,6 +597,9 @@ function cleanAI(t){
   t=t.replace(/^[\s"'“”«»‘’]+|[\s"'“”«»‘’]+$/g,'').trim();
   return t;
 }
+// Solo se rechazan las ETIQUETAS (p. ej. «Logro: …», «(dificultad)»); las palabras pueden aparecer con naturalidad en la redacción
+const ETIQUETAS=/\b(?:logro|dificultad|recomendaci[oó]n)(?:es)?s?\s*[:\-–—]|\(\s*(?:logro|dificultad|recomendaci[oó]n)(?:es)?s?\s*\)|^\s*(?:\d+[.)]|[-•*])\s*/im;
+function quitarEtiquetas(t){ return t.replace(/\(\s*(?:logro|dificultad|recomendaci[oó]n)(?:es)?s?\s*\)\s*/gi,'').replace(/\b(?:logro|dificultad|recomendaci[oó]n)(?:es)?s?\s*[:\-–—]\s*/gi,'').replace(/\s{2,}/g,' ').trim(); }
 // Recorta en el último punto que quede dentro del límite (solo como último recurso)
 function trimToLimit(t,max){
   if(t.length<=max) return t;
@@ -979,10 +966,11 @@ async function geminiConclusion(data,onTry){
   for(let i=1;i<=4;i++){
     if(onTry) onTry(i);
     const t=cleanAI(await callGemini(prompt)), L=t.length;
-    if(L>=SIAGIE_MIN_OBJ&&L<=SIAGIE_MAX_OBJ) return {text:t,exact:true};
-    if(L<=SIAGIE_MAX&&L>0){ const d=Math.abs(L-327); if(d<bestD){bestD=d;best=t;} }
-    prompt=base+'\n\nTU INTENTO ANTERIOR TENÍA '+L+' CARACTERES: "'+t+'"\nReescríbelo cumpliendo exactamente entre 315 y 340 caracteres. '+(L>340?'Acórtalo.':'Amplíalo con más detalle del desempeño y la recomendación.')+' Devuelve solo el texto.';
-    if(i===4&&!best) best=trimToLimit(t,SIAGIE_MAX);
+    const bad=ETIQUETAS.test(t);
+    if(L>=SIAGIE_MIN_OBJ&&L<=SIAGIE_MAX_OBJ&&!bad) return {text:t,exact:true};
+    if(L<=SIAGIE_MAX&&L>0&&!bad){ const d=Math.abs(L-327); if(d<bestD){bestD=d;best=t;} }
+    prompt=base+'\n\nTU INTENTO ANTERIOR TENÍA '+L+' CARACTERES: "'+t+'"\n'+(bad?'Contiene etiquetas o encabezados (por ejemplo «Logro:» o «(dificultad)»): intégralo todo en un párrafo corrido sin etiquetas. ':'')+'Reescríbelo cumpliendo exactamente entre 315 y 340 caracteres'+(L>340?' (acórtalo)':L<315?' (amplíalo con más detalle del desempeño y de la sugerencia para casa)':'')+', con un avance, una dificultad y una sugerencia para casa. Devuelve solo el texto.';
+    if(i===4&&!best) best=trimToLimit(quitarEtiquetas(t),SIAGIE_MAX);
   }
   return {text:best,exact:false};
 }
