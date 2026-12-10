@@ -1276,6 +1276,13 @@ function toLetter(v){
   const n=parseFloat(v);if(isNaN(n)||n<0||n>20)return '';
   if(n>=18)return 'AD';if(n>=14)return 'A';if(n>=11)return 'B';return 'C';
 }
+// NIVEL DEL LOGRO (automático o manual): se calcula SIEMPRE con el número entero que se muestra.
+// 18–20 = AD · 14–17 = A · 11–13 = B · 0–10 = C. Así nunca puede salir "18 A" ni "17 AD".
+function toLetterLogro(v){
+  if(v===''||v===null||v===undefined)return '';
+  const n=parseFloat(v); if(isNaN(n))return '';
+  return toLetter(Math.round(n));
+}
 
 // ══════════════════════════════════════════
 //  TOAST
@@ -1972,7 +1979,7 @@ function renderTable(){
   // ── Rows ──
   const rows=Array.from({length:numStudents},(_,i)=>{
     const avg=wAvg(i,bimGrades);
-    const l=avg!==null?toLetter(avg):'';
+    const l=avg!==null?toLetterLogro(avg):'';
 
     // Semanas
     const semCells=Array.from({length:9},(_,si)=>{
@@ -2048,7 +2055,7 @@ function renderTable(){
 
     // Logro badge — use manual override if set
     const effectiveVal = logroOverrides[i] !== undefined ? logroOverrides[i] : avg;
-    const effectiveL   = effectiveVal !== null ? toLetter(effectiveVal) : '';
+    const effectiveL   = effectiveVal !== null ? toLetterLogro(effectiveVal) : '';
     const badge = buildLogroBadge(effectiveVal, effectiveL, i, isDir||isAuxiliar);
 
     // Name — clickable to open profile
@@ -2080,7 +2087,7 @@ function renderTable(){
 function updateLogroBadge(i){
   const avg=wAvg(i,bimGrades);
   const effectiveVal = logroOverrides[i] !== undefined ? logroOverrides[i] : avg;
-  const effectiveL   = effectiveVal !== null ? toLetter(effectiveVal) : '';
+  const effectiveL   = effectiveVal !== null ? toLetterLogro(effectiveVal) : '';
   const inputs=document.querySelectorAll(`[data-i="${i}"]`);
   if(!inputs.length) return;
   const row=inputs[0].closest('tr');
@@ -2191,7 +2198,7 @@ function renderStats(){
     // Use manual override if set, otherwise calculated avg
     const calc=wAvg(i,bimGrades);
     const a=logroOverrides[i]!==undefined?logroOverrides[i]:calc;
-    if(a!==null){ev++;cnt[toLetter(a)]++;}
+    if(a!==null){ev++;cnt[toLetterLogro(a)]++;}
   }
 
   // Top pills
@@ -2395,6 +2402,13 @@ async function loadDashboard(){
       (cd||[]).forEach(r=>{ compDataMap[r.grado+'_'+r.seccion]=JSON.parse(r.estudiante_nombre||'{}'); });
     }catch(e){}
 
+    // Notas manuales (LOGRO) del Director
+    const ovAll={};
+    try{
+      const {data:lov}=await db.from('configuracion').select('id,valor').like('id','logro_%');
+      (lov||[]).forEach(r=>{ try{ ovAll[r.id]=JSON.parse(r.valor)||{}; }catch(e){} });
+    }catch(e){}
+
     (data||[]).forEach(row=>{
       const cid=row.curso_id;
       if(!courseAgg[cid])return;
@@ -2432,8 +2446,10 @@ async function loadDashboard(){
         if(expAvg!==null){tv+=expAvg*30;tw+=30;}
         if(cpNum!==null){tv+=cpNum*5;tw+=5;}
         if(!tw)return;
-        const avg=Math.round((tv/tw)*10)/10;
-        const l=toLetter(avg);
+        let avg=Math.round((tv/tw)*10)/10;
+        const ovv=(ovAll['logro_'+row.grado+'_'+row.seccion+'_'+row.bimestre+'_'+cid]||{})[si];
+        if(ovv!==undefined&&ovv!==null&&ovv!==''&&!isNaN(Number(ovv))) avg=Number(ovv);
+        const l=toLetterLogro(avg);
         courseAgg[cid][l]++;courseAgg[cid].sum+=avg;courseAgg[cid].n++;
 
         // Track unique student
@@ -2447,7 +2463,7 @@ async function loadDashboard(){
     const totals={AD:0,A:0,B:0,C:0};
     Object.values(uniqueStudents).forEach(s=>{
       const avg=s.avgs.reduce((a,b)=>a+b,0)/s.avgs.length;
-      const l=toLetter(avg); totals[l]++;
+      const l=toLetterLogro(avg); totals[l]++;
     });
     const totalEv=Object.keys(uniqueStudents).length;
 
@@ -3180,6 +3196,7 @@ async function saveNotes(){
 let boletaMode = 'bimestre';   // 'bimestre' | 'anual'
 let boletaData = {};           // {bimestre: {courseId: {studentIdx: grades}}}
 let boletaCompData = {};       // {bimestre: {studentIdx: compGrade}}
+let boletaLogro = {};          // {bimestre: {cursoId: {idxEstudiante: nota manual}}}
 let boletaBimData = {};        // {bimestre: {studentIdx: bimGrades}}
 let boletaNames = [];
 let boletaProfiles = [];
@@ -3288,7 +3305,7 @@ function getBoletaCtx(){
 async function loadAllBoletaData(){
   const {grado, seccion} = getBoletaCtx();
   const bimestres = ['I','II','III','IV'];
-  boletaData = {}; boletaBimData = {}; boletaCompData = {};
+  boletaData = {}; boletaBimData = {}; boletaCompData = {}; boletaLogro = {};
 
   // Load names
   try{
@@ -3334,6 +3351,18 @@ async function loadAllBoletaData(){
       }catch(e){ boletaData[bim][course.id]={}; }
     }
   }
+
+  // Notas manuales (LOGRO) puestas por el Director: solo lectura
+  try{
+    const ids=[]; bimestres.forEach(b=>COURSES.forEach(c=>ids.push(`logro_${grado}_${seccion}_${b}_${c.id}`)));
+    const {data:lo}=await db.from('configuracion').select('id,valor').in('id',ids);
+    (lo||[]).forEach(r=>{
+      const m=r.id.match(/^logro_.+_(I|II|III|IV)_([^_]+)$/);
+      if(!m) return;
+      let v={}; try{ v=JSON.parse(r.valor)||{}; }catch(e){}
+      (boletaLogro[m[1]]=boletaLogro[m[1]]||{})[m[2]]=v;
+    });
+  }catch(e){ console.warn('No se pudieron cargar las notas manuales para la boleta',e); }
 }
 
 // Calc weighted avg from boleta data
@@ -3341,6 +3370,9 @@ function calcBoletaAvg(studentIdx, bim, courseId){
   // Check for manual logro override in boletaData
   const overrideKey=`logro_${boletaCtxGrado||''}_${boletaCtxSeccion||''}_${bim}_${courseId}`;
   // Overrides are loaded per-course when needed
+  // Si el Director puso una nota manual (LOGRO), esa es la que va a la boleta
+  const ov = ((boletaLogro[bim]||{})[courseId]||{})[studentIdx];
+  if(ov!==undefined && ov!==null && ov!=='' && !isNaN(Number(ov))) return Number(ov);
   const raw = calcBoletaAvgRaw(studentIdx, bim, courseId);
   return raw;
 }
@@ -3410,10 +3442,11 @@ function renderStudentCards(){
           return{bim,prom};
         });
         const scoreChips=scores.map(({bim,prom})=>{
-          const l=prom!==null?toLetter(prom):'';
+          const promR=prom!==null?Math.round(prom):null;
+          const l=promR!==null?toLetter(promR):'';
           const bg=l==='AD'?'var(--ad-bg)':l==='A'?'var(--a-bg)':l==='B'?'var(--b-bg)':l==='C'?'var(--c-bg)':'var(--surf2)';
           const tx=l==='AD'?'var(--ad)':l==='A'?'var(--a)':l==='B'?'var(--b)':l==='C'?'var(--c)':'var(--text3)';
-          return`<span class="bpc-score" style="background:${bg};color:${tx};">Bim.${bim}: ${prom!==null?prom+' '+l:'—'}</span>`;
+          return`<span class="bpc-score" style="background:${bg};color:${tx};">Bim.${bim}: ${promR!==null?promR+' '+l:'—'}</span>`;
         }).join('');
         const prof=boletaProfiles[i]||{};
         return`<div class="boleta-preview-card" onclick="printOneBoleta(${i})">
@@ -3535,7 +3568,7 @@ function buildBoletaHTML(studentIdx, bimestres, logoSrc, grado, seccion){
   const cc={AD:'#D4F2E6',A:'#D6E8FB',B:'#FEF3CE',C:'#FBE0E0'};
   const ct={AD:'#0E6E45',A:'#1558A0',B:'#7A5C0A',C:'#9B1B1B'};
   function numCell(v, bold=false){
-    const l=v!==null?toLetter(v):'';
+    const l=v!==null?toLetterLogro(v):'';
     const bgMap={AD:'#C8F0DC',A:'#C8DFF8',B:'#FEF0B0',C:'#FAD0D0'};
     const txMap={AD:'#0A5C38',A:'#0D3D80',B:'#5A4000',C:'#7A1010'};
     const bg=l?bgMap[l]:ROWBG2;
@@ -3575,7 +3608,7 @@ function buildBoletaHTML(studentIdx, bimestres, logoSrc, grado, seccion){
 
   // Nivel row
   const nivelCells=displayCourses.map(c=>{
-    const l=pf[c.id]!==null?toLetter(pf[c.id]):'';
+    const l=pf[c.id]!==null?toLetterLogro(pf[c.id]):'';
     const bg=l?cc[l]:LBLU; const tx=l?ct[l]:'#A09890';
     return`<td style="text-align:center;padding:4px 3px;background:${bg};border:1px solid #C5D8EE;">
       <span style="color:${tx};font-weight:800;font-size:11px;">${l||'—'}</span>
@@ -3583,7 +3616,7 @@ function buildBoletaHTML(studentIdx, bimestres, logoSrc, grado, seccion){
   }).join('');
 
   // PF puntaje/prom nivel
-  const pfNivel=pfProm!==null?toLetter(pfProm):'';
+  const pfNivel=pfProm!==null?toLetterLogro(pfProm):'';
   const pfNBg=pfNivel?cc[pfNivel]:LBLU; const pfNTx=pfNivel?ct[pfNivel]:'#A09890';
 
   return `
@@ -3646,7 +3679,7 @@ function buildBoletaHTML(studentIdx, bimestres, logoSrc, grado, seccion){
           <td style="background:#B8D0F0;color:#000000;font-weight:800;font-size:11px;padding:5px 8px;border:1px solid #B0C8E8;">PF</td>
           ${pfCells}
           <td style="text-align:center;background:#B8D0F0;color:#000000;font-weight:800;font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 3px;border:1px solid #B0C8E8;">${pfPuntaje!==null?pfPuntaje:'—'}</td>
-          <td style="text-align:center;background:#B8D0F0;color:#000000;font-weight:800;font-family:'JetBrains Mono',monospace;font-size:13px;padding:4px 3px;border:1px solid #B0C8E8;">${pfProm!==null?pfProm:'—'}</td>
+          <td style="text-align:center;background:#B8D0F0;color:#000000;font-weight:800;font-family:'JetBrains Mono',monospace;font-size:13px;padding:4px 3px;border:1px solid #B0C8E8;">${pfProm!==null?Math.round(pfProm):'—'}</td>
         </tr>
         <tr>
           <td style="background:#B8D0F0;color:#000000;font-weight:800;font-size:11px;padding:5px 8px;border:1px solid #B0C8E8;">I</td>
@@ -3802,7 +3835,7 @@ function printCurrentRegister(){
     // Logro — use manual override if set
     const calcAvg=wAvg(i,bimGrades);
     const avg=logroOverrides[i]!==undefined?logroOverrides[i]:calcAvg;
-    const l=avg!==null?toLetter(avg):'';
+    const l=avg!==null?toLetterLogro(avg):'';
     const lBg=l?cc[l]:'#F9F7F4'; const lTx=l?ct[l]:'#A09890';
     const manualMark=logroOverrides[i]!==undefined?'*':'';
     const lTd=`<td style="text-align:center;background:${lBg};color:${lTx};font-weight:800;font-size:10px;padding:3px;border:1px solid #B0C8E8;">${avg!==null?Math.round(avg)+' '+l+manualMark:'—'}</td>`;
@@ -4285,7 +4318,7 @@ function onLogroManual(input, i){
 
   // Update ONLY the badge span — do NOT rebuild innerHTML (avoids focus loss)
   const effectiveVal = logroOverrides[i] !== undefined ? logroOverrides[i] : wAvg(i, bimGrades);
-  const l = effectiveVal !== null ? toLetter(effectiveVal) : '';
+  const l = effectiveVal !== null ? toLetterLogro(effectiveVal) : '';
   const row = input.closest('tr');
   if(row){
     const badge = row.querySelector(`.lb-badge-${i}`);
@@ -4311,7 +4344,7 @@ function buildLogroBadge(avg, l, i, isDir){
   }
   const overrideVal = logroOverrides[i] !== undefined ? logroOverrides[i] : '';
   const dispVal = logroOverrides[i] !== undefined ? logroOverrides[i] : (avg!==null?Math.round(avg):'');
-  const dispL = logroOverrides[i] !== undefined ? toLetter(logroOverrides[i]) : (l||'');
+  const dispL = logroOverrides[i] !== undefined ? toLetterLogro(logroOverrides[i]) : (l||'');
   const isManual = logroOverrides[i] !== undefined;
   return `<div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
     <span class="lb lb-${dispL||'e'} lb-badge-${i}" style="${isManual?'border:2px solid #F59E0B;':''}" title="${isManual?'Nota manual':'Calculada automáticamente'}">
