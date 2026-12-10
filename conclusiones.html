@@ -416,7 +416,8 @@ function computeStudent(row,compRaw,override){
     nota=Math.round((tv/tw)*10)/10;
   }
   if(nota===null||isNaN(nota)) return null;
-  return {nota,notaInt:Math.round(nota),nivel:toLetter(nota),manual,weeks:wk,expAvg,semAvg,cp};
+  // El nivel sale SIEMPRE del número entero que se muestra (18–20 AD · 14–17 A · 11–13 B · 0–10 C)
+  return {nota,notaInt:Math.round(nota),nivel:toLetter(Math.round(nota)),manual,weeks:wk,expAvg,semAvg,cp};
 }
 
 // ---------- Motor de redacción ----------
