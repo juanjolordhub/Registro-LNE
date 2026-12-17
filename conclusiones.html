@@ -156,220 +156,194 @@ const ALL_SECCIONES=['A','B','C','D','E','Única'];
 const BIMS=['I','II','III','IV'];
 const SIAGIE_MAX=350, SIAGIE_MIN_OBJ=315, SIAGIE_MAX_OBJ=340;
 
-// ---------- Competencias del CNEB (nombres oficiales) con banco de desempeños ----------
-// skills: desempeños concretos (verbo en infinitivo) · hard: dificultades · act: acciones prácticas · fam: apoyo familiar
+// ---------- Competencias del CNEB (nombres oficiales) con banco de desempeños concretos ----------
+// skills: avances concretos (verbo en infinitivo) · hard: aspectos que le cuestan · fam: actividades concretas para casa
 const COMP={
  cant:{name:'Resuelve problemas de cantidad',
-  skills:['resolver problemas de compra y venta con números naturales','comparar y ordenar cantidades y expresarlas de distintas formas','realizar operaciones de suma, resta, multiplicación y división con precisión','elegir estrategias de cálculo para resolver situaciones cotidianas','explicar el procedimiento que usó para llegar a su resultado'],
-  hard:['comprender el enunciado de los problemas','aplicar con exactitud las operaciones','elegir la estrategia adecuada para resolver','justificar sus resultados'],
-  act:['practicar a diario problemas de compras y vueltos con material concreto','repasar las tablas de multiplicar con juegos breves','resolver dos problemas al día explicando los pasos en voz alta','usar monedas o regletas para representar las cantidades'],
-  fam:['proponerle situaciones de compra y vuelto en casa','revisar con él o ella las operaciones de sus tareas','jugar a cálculos mentales de manera breve y diaria']},
+  skills:['resolver problemas de compra y venta usando sumas, restas, multiplicaciones y divisiones','comparar y ordenar números y explicar cuál es mayor y por qué','calcular mentalmente y por escrito con rapidez y exactitud','elegir la operación adecuada y explicar el procedimiento que siguió','representar cantidades con material concreto y con dibujos'],
+  hard:['comprender qué pregunta el problema antes de operar','recordar las tablas de multiplicar y aplicarlas con rapidez','verificar su resultado y justificar cómo lo obtuvo','elegir la operación correcta cuando el problema tiene varios pasos'],
+  fam:['practicar 10 minutos diarios las tablas de multiplicar con juegos de cartas o dados','proponerle problemas de compras y vueltos durante las compras de la casa y pedirle que explique cómo calculó','pedirle que resuelva dos problemas al día y explique en voz alta cada paso','revisar con él o ella sus tareas de matemática y corregir juntos cada error']},
  reg:{name:'Resuelve problemas de regularidad, equivalencia y cambio',
-  skills:['descubrir patrones y continuar secuencias numéricas y gráficas','plantear igualdades y ecuaciones sencillas','representar relaciones de cambio mediante tablas y expresiones','hallar valores desconocidos con distintas estrategias','explicar la regla que sigue un patrón'],
-  hard:['identificar la regla de formación de un patrón','plantear la ecuación que representa el problema','interpretar tablas y relaciones de cambio','justificar la equivalencia entre expresiones'],
-  act:['completar a diario secuencias y patrones con material concreto','plantear una ecuación sencilla por semana a partir de situaciones reales','crear sus propios patrones con figuras y números','representar los problemas en tablas antes de resolverlos'],
-  fam:['proponerle patrones con objetos del hogar','pedirle que explique cómo halló el valor desconocido','jugar con él o ella a adivinar reglas de secuencias']},
+  skills:['descubrir la regla de un patrón numérico o gráfico y continuarlo','completar tablas de valores y explicar cómo van cambiando','plantear igualdades y hallar el valor desconocido','representar una situación con una ecuación sencilla','explicar por qué dos expresiones son equivalentes'],
+  hard:['identificar la regla que sigue una secuencia','traducir un problema escrito a una ecuación','interpretar tablas y gráficos de cambio','comprobar si su respuesta cumple la igualdad'],
+  fam:['proponerle cada día una secuencia numérica con objetos de casa para que descubra la regla','jugar a "adivina el número" con pistas de sumas y restas','pedirle que explique cómo halló el valor desconocido en sus tareas','crear juntos patrones con botones, fichas o palitos y continuarlos']},
  forma:{name:'Resuelve problemas de forma, movimiento y localización',
-  skills:['describir y reconocer figuras y cuerpos geométricos','medir longitudes, perímetros y áreas con unidades adecuadas','ubicarse y desplazarse en el plano con coordenadas y mapas','realizar transformaciones como giros y simetrías','relacionar las formas geométricas con objetos de su entorno'],
-  hard:['diferenciar las propiedades de las figuras','calcular perímetros y áreas con exactitud','usar con precisión los instrumentos de medida','ubicar posiciones en el plano'],
-  act:['medir objetos de casa con regla y cinta métrica','dibujar y recortar figuras para comparar sus propiedades','armar el plano sencillo de su cuarto o de su colegio','practicar el uso correcto de regla y transportador'],
-  fam:['pedirle que mida y describa objetos del hogar','jugar a ubicar lugares en mapas y planos sencillos','revisar con él o ella el trazo de sus figuras']},
+  skills:['reconocer y describir figuras y cuerpos geométricos por sus características','medir longitudes y calcular perímetros y áreas con la unidad correcta','ubicar objetos y lugares en un plano o mapa','realizar giros, simetrías y traslaciones de figuras','relacionar formas geométricas con objetos del entorno'],
+  hard:['diferenciar las características de figuras parecidas','calcular el perímetro y el área sin confundir las fórmulas','usar la regla y el transportador con precisión','ubicar posiciones usando coordenadas o referencias'],
+  fam:['medir juntos objetos de casa con regla y cinta métrica y anotar sus perímetros','pedirle que dibuje el plano de su cuarto señalando la posición de los muebles','jugar a describir figuras sin nombrarlas para que la otra persona las adivine','revisar con él o ella el trazo de sus figuras con regla y compás']},
  datos:{name:'Resuelve problemas de gestión de datos e incertidumbre',
-  skills:['organizar datos en tablas y gráficos de barras','interpretar gráficos y tablas para tomar decisiones','calcular la moda, la media y otras medidas','decidir si un suceso es seguro, posible o imposible','responder preguntas a partir de la información de un gráfico'],
-  hard:['leer e interpretar gráficos','organizar los datos de forma ordenada','calcular medidas como la moda o el promedio','justificar sus conclusiones con los datos'],
-  act:['elaborar encuestas cortas y graficar sus resultados','interpretar gráficos de periódicos o revistas','registrar datos de su entorno en tablas','explicar con sus palabras lo que muestra un gráfico'],
-  fam:['proponerle encuestas sencillas entre familiares','comentar con él o ella los gráficos que vea en las noticias','jugar con dados y monedas para predecir resultados']},
+  skills:['organizar datos en tablas y gráficos de barras','interpretar la información de un gráfico y responder preguntas sobre ella','calcular la moda y el promedio de un conjunto de datos','decidir si un suceso es seguro, posible o imposible','tomar decisiones a partir de los datos recogidos'],
+  hard:['leer con atención los títulos y las escalas de un gráfico','organizar los datos recogidos en una tabla ordenada','calcular el promedio y la moda sin errores','explicar qué conclusión se obtiene de los datos'],
+  fam:['hacer una encuesta breve entre familiares y graficar juntos los resultados','comentar los gráficos que aparecen en las noticias y preguntarle qué dicen','jugar con dados y monedas y anotar cuántas veces sale cada resultado','pedirle que registre durante una semana un dato de casa, como el clima o el gasto, en una tabla']},
  oral:{name:'Se comunica oralmente en su lengua materna',
-  skills:['expresar sus ideas con claridad y orden al hablar','escuchar con atención y responder a lo que dicen los demás','adecuar su voz, gestos y vocabulario a la situación','explicar y opinar sobre temas de su entorno','participar en diálogos y exposiciones respetando los turnos'],
-  hard:['organizar sus ideas al exponer','hablar con volumen y seguridad','usar un vocabulario variado y pertinente','mantener el tema en sus intervenciones'],
-  act:['exponer cada semana un tema breve ante su familia','ensayar frente al espejo con ideas clave','narrar en voz alta lo leído o vivido cada día','grabarse en audio y escucharse para mejorar'],
-  fam:['pedirle que cuente cada día cómo le fue en el colegio','escuchar sus exposiciones y darle sugerencias amables','conversar con él o ella sobre temas de su interés']},
+  skills:['expresar sus ideas con claridad y en orden al hablar frente al grupo','escuchar con atención y responder a lo que dicen los demás','cambiar su tono de voz y sus gestos según la situación','explicar y opinar sobre temas de su entorno con ejemplos','participar en diálogos y exposiciones respetando los turnos'],
+  hard:['ordenar sus ideas antes de exponer','hablar con volumen adecuado y sin timidez','usar un vocabulario variado en lugar de repetir palabras','mantenerse en el tema sin desviarse'],
+  fam:['pedirle que cuente cada noche lo más importante que aprendió en el colegio','escuchar una exposición breve ensayada y darle sugerencias amables','conversar durante las comidas sobre un tema y pedirle que dé su opinión con razones','grabar su exposición con el celular para que se escuche y mejore']},
  lee:{name:'Lee diversos tipos de textos escritos en su lengua materna',
-  skills:['comprender textos de distinto tipo','localizar información explícita y deducir ideas implícitas','identificar el tema central y las ideas principales','opinar con argumentos sobre lo que lee','leer con fluidez y entonación adecuadas'],
-  hard:['deducir información que no está explícita','identificar la idea principal','leer con fluidez respetando los signos de puntuación','sustentar su opinión con ideas del texto'],
-  act:['leer veinte minutos al día y comentar lo leído','subrayar las ideas principales y resumirlas con sus palabras','responder preguntas antes, durante y después de leer','elegir lecturas de su interés y compartirlas'],
-  fam:['leer junto a él o ella y conversar sobre lo leído','visitar una biblioteca o intercambiar libros en casa','pedirle que resuma lo que leyó cada día']},
+  skills:['comprender el tema y las ideas principales de un texto','encontrar la información escrita en el texto y deducir la que no lo está','explicar con sus palabras lo que leyó','opinar sobre un texto dando razones','leer con fluidez y buena entonación'],
+  hard:['deducir información que el texto no dice de forma directa','distinguir la idea principal de los detalles','leer con fluidez respetando los puntos y las comas','sustentar su opinión con ideas del texto'],
+  fam:['leer juntos 15 minutos diarios y pedirle que cuente con sus palabras lo que entendió','elegir un libro de su interés y comentar un capítulo cada fin de semana','pedirle que subraye la idea principal de cada párrafo y la explique','hacerle preguntas sobre lo leído, como "¿por qué crees que pasó esto?"']},
  escribe:{name:'Escribe diversos tipos de textos en su lengua materna',
-  skills:['redactar textos coherentes y ordenados según su propósito','usar conectores y signos de puntuación con propiedad','aplicar las reglas ortográficas básicas','planificar y revisar sus textos antes de entregarlos','ampliar sus ideas con vocabulario variado'],
-  hard:['ordenar sus ideas al escribir','aplicar las reglas de ortografía y puntuación','usar conectores para dar cohesión','revisar y corregir su propio texto'],
-  act:['escribir un párrafo breve cada día sobre un tema de su interés','consultar el diccionario para revisar su ortografía','reescribir sus textos corrigiendo los errores señalados','llevar un diario personal con oraciones completas'],
-  fam:['pedirle que escriba notas o mensajes breves en casa','revisar con él o ella la ortografía de sus escritos','leer sus textos y felicitar cada mejora']},
+  skills:['escribir textos ordenados con inicio, desarrollo y cierre','usar conectores y signos de puntuación para dar claridad a sus ideas','aplicar las reglas de ortografía que ya aprendió','revisar y corregir su texto antes de entregarlo','usar palabras variadas al describir o narrar'],
+  hard:['organizar sus ideas antes de escribir','usar correctamente los puntos, las comas y las tildes','aplicar la ortografía en palabras de uso frecuente','revisar su texto para corregir sus propios errores'],
+  fam:['pedirle que escriba un párrafo de cinco líneas cada día sobre lo que hizo','revisar juntos sus escritos y marcar los errores para que los corrija él o ella','practicar con dictados breves de diez palabras tres veces por semana','animarle a escribir mensajes, listas o cartas para la familia cuidando la ortografía']},
  hist:{name:'Construye interpretaciones históricas',
-  skills:['ordenar hechos históricos en el tiempo','explicar causas y consecuencias de los procesos históricos','analizar fuentes para obtener información del pasado','reconocer cambios y permanencias en su comunidad','relacionar el pasado con su vida actual'],
-  hard:['ordenar los hechos en una secuencia temporal','distinguir causas y consecuencias','analizar fuentes históricas','explicar los cambios en el tiempo'],
-  act:['elaborar líneas de tiempo con imágenes y fechas','entrevistar a un familiar mayor sobre hechos de su comunidad','comparar dos fuentes sobre un mismo hecho','resumir cada tema con un esquema de causas y consecuencias'],
-  fam:['conversar con él o ella sobre la historia de su familia','visitar museos o lugares históricos cercanos','pedirle que cuente lo aprendido como si fuera una historia']},
+  skills:['ordenar hechos en una línea de tiempo','explicar las causas y las consecuencias de un hecho histórico','reconocer qué ha cambiado y qué se mantiene en su comunidad con el tiempo','obtener información de fuentes como textos, imágenes y testimonios','relacionar lo ocurrido en el pasado con su vida actual'],
+  hard:['ubicar los hechos en el orden en que ocurrieron','diferenciar las causas de las consecuencias','comparar dos fuentes sobre un mismo hecho','explicar con sus palabras por qué ocurrió un hecho histórico'],
+  fam:['pedirle que entreviste a un familiar mayor sobre cómo era la comunidad antes y anote lo que cuenta','armar juntos una línea de tiempo con fotos de la familia','ver un documental breve y preguntarle qué causó lo que ocurrió','visitar un museo o lugar histórico cercano y comentar lo observado']},
  espacio:{name:'Gestiona responsablemente el espacio y el ambiente',
-  skills:['ubicar lugares en mapas y planos','reconocer los recursos naturales y la importancia de cuidarlos','explicar cómo las personas transforman el espacio donde viven','proponer acciones para cuidar el ambiente','identificar riesgos y medidas de prevención ante desastres'],
-  hard:['ubicar lugares en un mapa','relacionar los elementos naturales y sociales del espacio','explicar el impacto de las acciones humanas','proponer acciones de cuidado ambiental'],
-  act:['dibujar mapas de su barrio señalando lugares importantes','participar en acciones de reciclaje en casa y en el colegio','comparar mapas físicos y políticos de su región','elaborar un plan familiar de prevención ante riesgos'],
-  fam:['practicar con él o ella el reciclaje en el hogar','salir a conocer y cuidar espacios de la comunidad','revisar juntos mapas del Perú y de su región']},
+  skills:['ubicar lugares en mapas y planos usando referencias','reconocer los recursos naturales de su región y por qué se cuidan','explicar cómo las personas modifican el lugar donde viven','proponer acciones concretas para cuidar el ambiente','identificar zonas seguras y riesgos ante sismos o huaicos'],
+  hard:['orientarse en un mapa con puntos cardinales y leyendas','relacionar los elementos naturales con las actividades de las personas','explicar cómo una acción humana afecta al ambiente','proponer soluciones realistas a un problema ambiental'],
+  fam:['dibujar juntos el mapa del barrio y señalar las zonas seguras ante un sismo','separar los residuos y pedirle que explique para qué sirve cada tacho','salir a caminar por la comunidad y comentar qué se puede cuidar o mejorar','revisar un mapa del Perú y ubicar la región donde viven y otros lugares que mencionan en clase']},
  ident:{name:'Construye su identidad',
-  skills:['reconocer sus cualidades, emociones y avances','expresar sus emociones de manera adecuada','valorar su historia familiar y cultural','actuar con autonomía y asumir responsabilidades','respetar las diferencias de sus compañeros'],
-  hard:['reconocer y regular sus emociones','asumir sus responsabilidades','valorar las diferencias de los demás','expresar lo que siente de manera respetuosa'],
-  act:['anotar cada día una emoción y cómo la manejó','asumir una responsabilidad fija en el aula','reconocer en voz alta un avance y una meta personal','dialogar sobre sus decisiones con ayuda del tutor'],
-  fam:['conversar a diario con él o ella sobre sus emociones','asignarle responsabilidades pequeñas en casa','reconocer sus esfuerzos y avances con palabras de aliento']},
+  skills:['reconocer sus cualidades y los avances que ha tenido','expresar lo que siente con palabras y sin agredir','valorar la historia y las costumbres de su familia','asumir sus responsabilidades sin que se lo recuerden','respetar a compañeros que piensan o son diferentes a él o ella'],
+  hard:['controlar su enojo cuando algo no sale como espera','cumplir sus responsabilidades sin que se lo recuerden','reconocer sus errores y pedir disculpas','aceptar a compañeros que piensan distinto'],
+  fam:['conversar cada noche sobre cómo se sintió durante el día y qué hizo con esa emoción','asignarle una tarea fija y reconocer cuando la cumple sin recordatorios','felicitarle por un avance concreto cada semana','dialogar con calma después de un conflicto para que identifique qué pudo hacer distinto']},
  convive:{name:'Convive y participa democráticamente en la búsqueda del bien común',
-  skills:['respetar las normas de convivencia del aula','trabajar en equipo escuchando otras opiniones','resolver conflictos mediante el diálogo','participar en acuerdos y asumir sus responsabilidades','proponer acciones para el bien común'],
-  hard:['respetar las normas de convivencia','trabajar en equipo con tolerancia','resolver conflictos sin agresión','asumir los acuerdos tomados'],
-  act:['asumir un rol en los trabajos grupales y cumplirlo','practicar el diálogo para resolver desacuerdos','proponer una acción solidaria para el aula','recordar y aplicar las normas acordadas con su grupo'],
-  fam:['reforzar en casa los acuerdos de convivencia','conversar con él o ella sobre cómo resolver conflictos','fomentar su participación en actividades solidarias']},
+  skills:['cumplir las normas acordadas en el aula','trabajar en equipo escuchando las ideas de todos','resolver los desacuerdos conversando','cumplir los acuerdos que asume con su grupo','proponer acciones que beneficien a todo el salón'],
+  hard:['esperar su turno y respetar la opinión de los demás','cumplir su rol dentro del trabajo grupal','resolver conflictos conversando y no con gritos o empujones','cumplir los acuerdos que se toman en clase'],
+  fam:['repasar las normas de convivencia del aula y pedirle que dé ejemplos de cómo cumplirlas','asignarle un rol en las tareas familiares y evaluar juntos cómo lo cumplió','practicar cómo decir lo que le molesta sin gritar','participar juntos en una actividad solidaria del barrio o del colegio']},
  indaga:{name:'Indaga mediante métodos científicos para construir sus conocimientos',
-  skills:['formular preguntas e hipótesis sobre los fenómenos que observa','planificar y realizar experimentos sencillos','registrar y analizar los datos que obtiene','sacar conclusiones a partir de sus observaciones','comunicar los resultados de sus indagaciones'],
-  hard:['plantear hipótesis que puedan comprobarse','seguir los pasos del método científico','registrar con orden sus observaciones','explicar sus conclusiones con evidencias'],
-  act:['realizar en casa un experimento sencillo y anotar lo observado','registrar en un cuaderno las observaciones de la semana','escribir una pregunta y una posible respuesta antes de cada experimento','explicar a su familia lo que descubrió en cada práctica'],
-  fam:['acompañarle en experimentos sencillos con materiales del hogar','pedirle que explique qué observó y por qué ocurrió','animarle a hacerse preguntas sobre lo que ve a su alrededor']},
+  skills:['plantear preguntas y posibles respuestas sobre lo que observa','realizar experimentos sencillos siguiendo los pasos que planificó','registrar lo que observa en tablas o dibujos','sacar conclusiones a partir de lo que observó en el experimento','explicar a sus compañeros lo que descubrió'],
+  hard:['plantear una hipótesis que se pueda comprobar','seguir los pasos de un experimento en el orden planificado','anotar sus observaciones con orden y detalle','explicar sus conclusiones usando lo que observó'],
+  fam:['hacer un experimento sencillo, como germinar un frijol, y anotar cada día lo observado','pedirle que formule una pregunta y una posible respuesta antes de cada experimento','preguntarle "¿qué observaste y por qué crees que ocurrió?" después de cada práctica','animarle a registrar en un cuaderno lo que observa en su entorno durante una semana']},
  explica:{name:'Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo',
-  skills:['explicar con sus palabras los fenómenos naturales estudiados','relacionar los seres vivos con su ambiente','describir las propiedades de la materia y la energía','usar vocabulario científico adecuado','dar ejemplos de su entorno que ilustran lo aprendido'],
-  hard:['comprender los conceptos científicos','relacionar causas y efectos de los fenómenos','usar el vocabulario científico con precisión','dar ejemplos que sustenten sus explicaciones'],
-  act:['elaborar esquemas y mapas conceptuales de cada tema','repasar los conceptos con tarjetas de preguntas','buscar ejemplos del entorno que expliquen lo aprendido','explicar el tema del día a un familiar'],
-  fam:['conversar con él o ella sobre los fenómenos que ve en casa','revisar juntos sus esquemas y resúmenes','ver documentales breves y comentarlos en familia']},
+  skills:['explicar con sus propias palabras los fenómenos naturales que estudia','relacionar a los seres vivos con el ambiente en que viven','describir las propiedades de la materia y las formas de energía','usar el vocabulario científico de cada tema con precisión','dar ejemplos de su entorno que ilustran lo aprendido'],
+  hard:['comprender los conceptos científicos de cada tema','relacionar las causas con los efectos de un fenómeno','usar el vocabulario científico con precisión','dar ejemplos del entorno que respalden sus explicaciones'],
+  fam:['pedirle que explique el tema del día como si fuera el profesor','elaborar juntos un esquema con dibujos de lo aprendido en la semana','ver un documental corto de ciencia y comentarlo','buscar ejemplos del tema, como el agua o las plantas, y anotarlos']},
  tecno:{name:'Diseña y construye soluciones tecnológicas para resolver problemas de su entorno',
-  skills:['identificar un problema de su entorno y proponer una solución','diseñar y construir prototipos con materiales sencillos','probar su prototipo y mejorarlo','explicar cómo funciona su solución','trabajar en equipo durante la construcción'],
-  hard:['plantear una solución viable al problema','dibujar y planificar su prototipo','probar y mejorar su prototipo','explicar el funcionamiento de su diseño'],
-  act:['dibujar el diseño de su prototipo antes de construirlo','construir modelos sencillos con material reciclado','anotar qué falló en su prototipo y cómo mejorarlo','explicar a su familia cómo funciona su construcción'],
-  fam:['facilitarle materiales reciclables para sus prototipos','pedirle que explique cómo funciona lo que construyó','animarle a arreglar objetos simples del hogar']},
+  skills:['identificar un problema de su entorno y proponer una solución','dibujar el diseño de su prototipo antes de construirlo','construir un prototipo con materiales reciclados','probar su prototipo y corregir lo que no funcionó','explicar cómo funciona lo que construyó'],
+  hard:['proponer una solución que realmente se pueda construir','dibujar su diseño con las medidas y materiales necesarios','probar su prototipo y mejorarlo después de ver qué falló','explicar paso a paso cómo funciona su construcción'],
+  fam:['reunir materiales reciclables para que construya modelos sencillos','pedirle que dibuje su idea antes de construirla y que explique cómo funcionará','arreglar juntos un objeto simple del hogar y comentar qué falló','pedirle que presente su prototipo a la familia y escuchar sus sugerencias']},
  aprecia:{name:'Aprecia de manera crítica manifestaciones artístico-culturales',
-  skills:['describir y comentar obras y manifestaciones artísticas','reconocer las características de distintas expresiones artísticas','relacionar el arte con la cultura de su comunidad','opinar sobre las obras con respeto','identificar los elementos que usa el artista'],
-  hard:['describir con detalle una obra de arte','reconocer los elementos del lenguaje artístico','relacionar el arte con su contexto cultural','sustentar su opinión sobre una obra'],
-  act:['observar una obra cada semana y describir lo que ve','visitar con su familia exposiciones o ferias artesanales','comparar dos obras y explicar sus diferencias','conversar sobre las expresiones artísticas de su comunidad'],
-  fam:['visitar con él o ella museos o ferias artesanales','conversar sobre las obras o danzas que observan','mostrarle y comentar expresiones artísticas de su región']},
+  skills:['describir una obra de arte destacando sus colores, formas y mensaje','reconocer las características de la danza, la música y las artes visuales de su región','relacionar una manifestación artística con las costumbres de su comunidad','dar su opinión sobre una obra con respeto y con razones','identificar qué materiales o técnicas usó el artista'],
+  hard:['describir con detalle lo que observa en una obra','reconocer los colores, las formas y las técnicas que usa el artista','explicar qué mensaje comunica una obra','opinar sobre una obra dando razones'],
+  fam:['visitar una feria artesanal o museo y pedirle que describa la obra que más le gustó','ver juntos una danza o música típica de la región y comentar qué transmite','observar una pintura en un libro o en internet y preguntarle qué colores y formas ve','conversar sobre las costumbres y las expresiones artísticas de la familia']},
  crea:{name:'Crea proyectos desde los lenguajes artísticos',
-  skills:['crear producciones artísticas con intención expresiva','experimentar con técnicas y materiales variados','combinar colores, formas y texturas','presentar sus trabajos con orden y creatividad','mejorar sus obras a partir de la revisión'],
-  hard:['expresar sus ideas mediante el arte','usar con cuidado las técnicas y materiales','organizar sus trabajos con limpieza y orden','mejorar su obra después de revisarla'],
-  act:['dedicar un momento semanal al dibujo o la pintura libre','probar una técnica nueva en cada trabajo','revisar su obra y mejorar un detalle antes de entregarla','organizar sus materiales para trabajar con orden'],
-  fam:['proveerle materiales sencillos para crear en casa','exhibir sus trabajos y comentarlos con él o ella','animarle a participar en actividades artísticas']},
+  skills:['crear dibujos, pinturas o modelados con ideas propias','probar distintas técnicas y materiales para expresar lo que quiere','combinar colores, formas y texturas con intención','presentar sus trabajos limpios y ordenados','mejorar su obra después de revisarla'],
+  hard:['expresar una idea propia en lugar de copiar','manejar con cuidado los materiales y las técnicas','presentar sus trabajos limpios y completos','revisar su obra y mejorar un detalle'],
+  fam:['dedicar un momento semanal para dibujar o pintar libremente sin corregirlo','facilitarle materiales sencillos y reciclados para crear','pedirle que cuente qué quiso expresar en cada trabajo','exhibir sus trabajos y comentarlos juntos']},
  motric:{name:'Se desenvuelve de manera autónoma a través de su motricidad',
-  skills:['coordinar sus movimientos con equilibrio y control','realizar desplazamientos, saltos y giros con seguridad','reconocer su cuerpo y sus posibilidades de movimiento','adaptar sus movimientos a juegos y ejercicios','seguir las consignas de las actividades físicas'],
-  hard:['coordinar sus movimientos','mantener el equilibrio','controlar sus desplazamientos y saltos','seguir las consignas de la actividad'],
-  act:['practicar a diario ejercicios de equilibrio y coordinación','jugar a saltar, correr y trepar con supervisión','repetir los ejercicios de la clase en casa','realizar juegos con pelota para mejorar su control'],
-  fam:['jugar con él o ella a actividades de movimiento','promover caminatas y juegos al aire libre','acompañarle en la práctica de los ejercicios de clase']},
+  skills:['coordinar sus movimientos al correr, saltar y lanzar con equilibrio','controlar su cuerpo al realizar giros y desplazamientos','seguir una secuencia de movimientos al ritmo indicado','adaptar sus movimientos a distintos juegos y ejercicios','reconocer las partes de su cuerpo y lo que puede hacer con ellas'],
+  hard:['mantener el equilibrio al hacer un movimiento','coordinar brazos y piernas al saltar o lanzar','seguir la secuencia de un ejercicio sin perder el ritmo','controlar su fuerza en los juegos'],
+  fam:['jugar 15 minutos diarios a saltar la cuerda, la rayuela o a lanzar y atrapar una pelota','practicar ejercicios de equilibrio, como caminar sobre una línea, tres veces por semana','repetir juntos la secuencia de ejercicios de la clase','salir al parque los fines de semana para correr, trepar y jugar']},
  salud:{name:'Asume una vida saludable',
-  skills:['practicar hábitos de higiene y alimentación saludable','reconocer la importancia de la actividad física','realizar el calentamiento y los ejercicios con seguridad','cuidar su cuerpo después del esfuerzo','explicar cómo mejorar su salud con hábitos diarios'],
-  hard:['practicar hábitos saludables de manera constante','realizar el calentamiento antes de la actividad','reconocer los efectos del ejercicio en su cuerpo','elegir alimentos saludables'],
-  act:['cumplir cada día con un momento de actividad física','llevar una lonchera saludable al colegio','hacer su calentamiento antes de cada actividad','registrar sus hábitos de higiene y alimentación'],
-  fam:['preparar con él o ella loncheras saludables','fomentar la actividad física en familia','reforzar en casa los hábitos de higiene y descanso']},
+  skills:['practicar hábitos de higiene como lavarse las manos y los dientes','elegir alimentos saludables para su lonchera','calentar antes de hacer ejercicio y estirar después','explicar para qué sirven el deporte y el descanso','cuidar su cuerpo y pedir ayuda cuando se siente mal'],
+  hard:['mantener cada día sus hábitos de higiene','elegir alimentos saludables en lugar de golosinas','hacer su calentamiento completo antes de la clase','explicar cómo el ejercicio ayuda a su salud'],
+  fam:['preparar juntos una lonchera con fruta, agua y un alimento nutritivo','establecer una hora fija para dormir y para lavarse los dientes','hacer 20 minutos de actividad física en familia tres veces por semana','revisar cada semana qué comió y conversar sobre cómo mejorar']},
  socio:{name:'Interactúa a través de sus habilidades sociomotrices',
-  skills:['trabajar en equipo respetando las reglas del juego','comunicarse y cooperar con sus compañeros','participar con deportividad','asumir distintos roles en los juegos','proponer estrategias para el equipo'],
-  hard:['respetar las reglas del juego','cooperar con todo su equipo','aceptar el resultado con deportividad','asumir su rol en la actividad'],
-  act:['participar en juegos de equipo cumpliendo su rol','practicar la comunicación con su grupo antes de cada juego','reconocer en voz alta el esfuerzo de sus compañeros','proponer una regla justa para el juego'],
-  fam:['conversar con él o ella sobre la deportividad','animarle a practicar deportes en equipo','reconocer su esfuerzo más que el resultado']},
+  skills:['respetar las reglas de los juegos y deportes','trabajar con sus compañeros para lograr un objetivo común','aceptar el resultado de un juego con respeto','asumir distintos roles en el equipo','proponer ideas para ganar de forma justa'],
+  hard:['respetar las reglas aun cuando va perdiendo','pasar el balón y compartir el juego con todos','aceptar un resultado adverso sin molestarse','asumir el rol que le toca en el equipo'],
+  fam:['jugar juegos de mesa o de equipo y comentar cómo se sintió al ganar o perder','conversar sobre la importancia de jugar limpio y felicitarle cuando lo hace','animarle a practicar un deporte en equipo los fines de semana','pedirle que cuente cómo ayudó a su equipo después de cada clase de educación física']},
  ingOral:{name:'Se comunica oralmente en inglés como lengua extranjera',
-  skills:['comprender y responder saludos y preguntas sencillas en inglés','pronunciar con claridad el vocabulario aprendido','participar en diálogos cortos en inglés','describir objetos y rutinas en inglés','usar expresiones del aula en inglés'],
-  hard:['pronunciar con claridad el vocabulario','responder preguntas sencillas en inglés','participar en diálogos cortos','recordar el vocabulario aprendido'],
-  act:['repetir cada día diez palabras nuevas en voz alta','practicar diálogos cortos con un compañero o familiar','escuchar canciones en inglés y repetir las frases','usar tarjetas ilustradas para repasar el vocabulario'],
-  fam:['escuchar con él o ella canciones y videos breves en inglés','pedirle que diga en inglés los objetos de la casa','practicar saludos y preguntas sencillas en inglés']},
+  skills:['saludar, presentarse y responder preguntas sencillas en inglés','pronunciar con claridad las palabras que aprendió','mantener diálogos cortos en inglés con un compañero','describir objetos, personas y rutinas en inglés','usar frases del aula en inglés, como "may I go to the bathroom?"'],
+  hard:['pronunciar con claridad las palabras nuevas','responder en inglés sin traducir primero del español','recordar el vocabulario de cada tema','mantener un diálogo corto sin ayuda del cuaderno'],
+  fam:['escuchar juntos una canción en inglés cada día y repetir las frases','pedirle que diga en inglés los nombres de los objetos de la casa','practicar diálogos de tres líneas, como saludos y presentaciones, antes de dormir','ver un video infantil en inglés y pedirle que cuente lo que entendió']},
  ingLee:{name:'Lee diversos tipos de textos escritos en inglés como lengua extranjera',
-  skills:['comprender textos breves en inglés','reconocer vocabulario y frases conocidas','identificar la idea principal de textos sencillos','relacionar imágenes con palabras en inglés','leer en voz alta con pronunciación adecuada'],
-  hard:['comprender textos breves en inglés','reconocer el vocabulario aprendido','identificar la idea principal','leer en voz alta con pronunciación adecuada'],
-  act:['leer cada día un texto corto en inglés y subrayar las palabras conocidas','armar un glosario con las palabras nuevas','leer cuentos breves ilustrados en inglés','relacionar palabras con imágenes en tarjetas'],
-  fam:['leer con él o ella cuentos breves en inglés','pegar rótulos en inglés en los objetos de la casa','revisar juntos su glosario de palabras nuevas']},
+  skills:['entender textos cortos en inglés con ayuda de imágenes','reconocer el vocabulario que aprendió en lo que lee','identificar de qué trata un texto sencillo en inglés','relacionar palabras en inglés con sus imágenes','leer en voz alta con una pronunciación comprensible'],
+  hard:['entender lo que dice un texto corto en inglés','reconocer el vocabulario aprendido dentro de una oración','identificar de qué trata el texto','leer en voz alta con buena pronunciación'],
+  fam:['leer juntos un cuento corto en inglés cada fin de semana','pegar etiquetas en inglés sobre los objetos de la casa y repasarlas a diario','revisar su lista de vocabulario durante cinco minutos cada día','buscar textos sencillos en inglés, como recetas o canciones, y leerlos en voz alta']},
  ingEsc:{name:'Escribe diversos tipos de textos en inglés como lengua extranjera',
-  skills:['escribir oraciones sencillas con el vocabulario aprendido','completar textos breves con estructuras correctas','usar la ortografía de las palabras en inglés','describir por escrito personas, lugares y rutinas','organizar sus ideas en párrafos cortos en inglés'],
-  hard:['escribir correctamente las palabras en inglés','construir oraciones con el orden adecuado','usar el vocabulario aprendido al escribir','organizar sus ideas en inglés'],
-  act:['escribir cada día tres oraciones en inglés sobre su rutina','copiar y corregir el vocabulario nuevo en su cuaderno','redactar una descripción breve de su familia en inglés','revisar la ortografía de sus textos antes de entregarlos'],
-  fam:['pedirle que escriba notas breves en inglés','revisar con él o ella el vocabulario de la semana','animarle a escribir su rutina diaria en inglés']},
+  skills:['escribir oraciones completas en inglés con el vocabulario de la unidad','completar textos cortos usando la estructura correcta','escribir bien las palabras que aprendió','describir por escrito a una persona, un lugar o su rutina','organizar varias oraciones en un párrafo corto'],
+  hard:['escribir correctamente las palabras en inglés','ordenar las palabras de la oración en inglés','usar el vocabulario nuevo al escribir','escribir un párrafo corto sin copiarlo'],
+  fam:['pedirle que escriba tres oraciones en inglés sobre su día antes de dormir','revisar juntos la escritura de las palabras de la semana con una mini prueba','animarle a escribir en inglés los nombres de los objetos de su cuarto','crear juntos una tarjeta con una descripción corta en inglés para un familiar']},
  relId:{name:'Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente',
-  skills:['reconocerse como persona valiosa, amada por Dios','valorar a los demás como hijos de Dios','practicar valores como el respeto y la solidaridad','reflexionar sobre sus acciones a la luz del Evangelio','expresar su fe de manera respetuosa'],
-  hard:['reconocer su propio valor como persona','practicar los valores trabajados en clase','reflexionar sobre sus acciones','respetar las creencias de los demás'],
-  act:['anotar cada día una buena acción realizada','reflexionar en familia sobre el valor de la semana','agradecer en voz alta algo bueno de su día','practicar un gesto de servicio con sus compañeros'],
-  fam:['conversar con él o ella sobre los valores del Evangelio','rezar o reflexionar juntos cada día','reconocer sus gestos de bondad en casa']},
+  skills:['reconocerse como una persona valiosa y amada por Dios','tratar con respeto a sus compañeros como hijos de Dios','practicar valores como el respeto, la honestidad y la solidaridad','reflexionar sobre sus acciones a la luz de las enseñanzas de Jesús','expresar con respeto sus creencias'],
+  hard:['practicar los valores de la semana también fuera del aula','reconocer cuándo una acción suya no refleja los valores que aprendió','tratar con paciencia y respeto a quienes piensan distinto','reflexionar sobre cómo actuó en el día'],
+  fam:['conversar cada noche sobre una buena acción que hizo y qué valor practicó','rezar o reflexionar juntos unos minutos al día','proponerle una acción de servicio cada semana','leer juntos un pasaje del Evangelio y comentar cómo aplicarlo']},
  relEnc:{name:'Asume la experiencia del encuentro personal y comunitario con Dios en su proyecto de vida',
-  skills:['participar con respeto en momentos de oración y reflexión','relacionar los relatos bíblicos con su vida diaria','reconocer las enseñanzas de Jesús','asumir compromisos de servicio a su comunidad','expresar con sus palabras lo que aprende de la Biblia'],
-  hard:['participar con atención en la oración','relacionar los relatos bíblicos con su vida','recordar las enseñanzas de Jesús','cumplir sus compromisos de servicio'],
-  act:['leer un pasaje bíblico breve y comentar su mensaje','participar en un gesto solidario cada mes','elaborar un compromiso personal semanal','dibujar o resumir la enseñanza de cada relato bíblico'],
-  fam:['leer con él o ella pasajes bíblicos sencillos','participar juntos en actividades de su comunidad de fe','conversar sobre cómo aplicar lo aprendido en casa']},
+  skills:['participar con respeto y atención en la oración','relacionar un relato bíblico con situaciones de su vida','recordar las enseñanzas de Jesús y explicarlas con sus palabras','cumplir los compromisos de servicio que asume','agradecer y pedir perdón de forma sincera'],
+  hard:['mantener la atención durante la oración','relacionar un relato bíblico con algo que le pasa','explicar con sus palabras la enseñanza de un relato','cumplir los compromisos que asume'],
+  fam:['leer juntos un relato bíblico corto cada fin de semana y preguntarle qué aprendió','asistir juntos a una celebración o actividad de su comunidad de fe','ayudarle a escribir un compromiso semanal y revisarlo el domingo','orar en familia agradeciendo algo del día']},
  tic:{name:'Se desenvuelve en los entornos virtuales generados por las TIC',
-  skills:['usar con responsabilidad las herramientas digitales','crear y organizar archivos y documentos digitales','buscar y seleccionar información confiable en internet','presentar sus trabajos con programas informáticos','cuidar su seguridad al usar internet'],
-  hard:['usar con soltura el teclado y el mouse','organizar sus archivos digitales','seleccionar información confiable','presentar sus trabajos con programas informáticos'],
-  act:['practicar a diario el uso del teclado con ejercicios breves','guardar y ordenar sus archivos en carpetas','comparar dos fuentes digitales antes de usar una información','crear una presentación breve sobre un tema de clase'],
-  fam:['supervisar con él o ella el uso responsable de internet','darle acceso a un equipo para practicar sus tareas','conversar sobre la seguridad en el uso de internet']},
+  skills:['usar el teclado y el mouse con soltura','guardar y ordenar sus archivos en carpetas','buscar información en internet y escoger fuentes confiables','crear presentaciones o documentos sencillos para sus trabajos','cuidarse al usar internet y no compartir datos personales'],
+  hard:['escribir en el teclado con rapidez y sin mirar','guardar y encontrar sus archivos','distinguir páginas confiables de las que no lo son','dar formato a un documento o presentación'],
+  fam:['practicar 10 minutos diarios de mecanografía en un programa gratuito','revisar juntos sus carpetas cada semana y ordenarlas','acordar las reglas de uso de internet y supervisar lo que busca','pedirle que muestre cómo hizo su último trabajo en la computadora']},
  autonomo:{name:'Gestiona su aprendizaje de manera autónoma',
-  skills:['organizar su tiempo y sus tareas con autonomía','establecer metas y evaluar su avance','reconocer sus aciertos y errores para mejorar','seguir instrucciones sin ayuda constante','buscar ayuda cuando la necesita'],
-  hard:['organizar su tiempo y sus tareas','plantearse metas y evaluarlas','seguir instrucciones por sí solo','reconocer sus errores para corregirlos'],
-  act:['elaborar un horario semanal de tareas y cumplirlo','escribir una meta por semana y revisarla el viernes','revisar sus errores y corregirlos antes de entregar','seguir las instrucciones paso a paso sin ayuda'],
-  fam:['ayudarle a organizar un horario de estudio','supervisar sin resolver por él o ella sus tareas','reconocer cuando cumple sus metas']}
+  skills:['organizar su tiempo para cumplir sus tareas','plantearse metas de aprendizaje y revisar si las cumplió','reconocer sus errores y corregirlos','seguir instrucciones de varios pasos sin ayuda','buscar ayuda cuando no entiende algo'],
+  hard:['organizar su tiempo para entregar a tiempo','plantearse metas y revisar cómo va','revisar sus errores y corregirlos sin ayuda','seguir instrucciones de varios pasos'],
+  fam:['elaborar juntos un horario de tareas semanal y pegarlo en un lugar visible de la casa','pedirle que se plantee una meta cada lunes y revisar con él o ella si la cumplió el viernes','dejar que resuelva solo(a) sus tareas y revisarlas juntos recién al final','reconocer con una felicitación cuando cumple su horario sin recordatorios']}
 };
 
-// ---------- Cursos (competencias que evalúa cada uno) y ajustes por curso ----------
+// ---------- Cursos (competencias que evalúa cada uno) y ajustes propios de cada curso ----------
 const COURSES=[
  {id:'mat',label:'Matemática',comps:['cant','reg','forma','datos']},
  {id:'com',label:'Comunicación',comps:['oral','lee','escribe']},
  {id:'ari',label:'Aritmética',comps:['cant'],ov:{cant:{
   skills:['resolver problemas con números enteros, fracciones y decimales','aplicar las operaciones y sus propiedades con precisión','calcular con razones, proporciones y porcentajes','estimar y justificar resultados','elegir estrategias de cálculo según la situación'],
   hard:['aplicar las propiedades de las operaciones','trabajar con fracciones y decimales','plantear la operación que resuelve el problema'],
-  act:['resolver cada día una práctica graduada de ejercicios y problemas','repasar fracciones y porcentajes con situaciones de compras','corregir sus errores en un cuaderno de ejercicios']}}},
+  fam:['pedirle que calcule cada día durante 10 minutos operaciones con fracciones y porcentajes usando precios de la casa','revisar juntos los errores de su práctica semanal','plantearle problemas de descuentos y vueltos al hacer compras','practicar cada día cinco ejercicios de operaciones combinadas']}}},
  {id:'alg',label:'Álgebra',comps:['reg'],ov:{reg:{
   skills:['generalizar patrones mediante expresiones algebraicas','plantear y resolver ecuaciones e inecuaciones','interpretar funciones y sus gráficas','operar con expresiones algebraicas','justificar los pasos de su resolución'],
   hard:['despejar la incógnita en una ecuación','operar con expresiones algebraicas','interpretar gráficas de funciones'],
-  act:['resolver a diario ecuaciones revisando cada paso','elaborar un formulario con los procedimientos clave','graficar funciones sencillas en papel cuadriculado']}}},
+  fam:['practicar cada día tres ecuaciones y revisar juntos cada paso hasta comprobar la respuesta','pedirle que explique en voz alta cómo despejó la incógnita en cada ejercicio','crear un formulario con ejemplos resueltos y repasarlo antes de cada práctica','graficar funciones sencillas en papel cuadriculado una vez por semana y comentar su forma']}}},
  {id:'geo',label:'Geometría',comps:['forma'],ov:{forma:{
   skills:['calcular perímetros, áreas y volúmenes de figuras y sólidos','demostrar propiedades de triángulos y cuadriláteros','representar figuras en el plano con instrumentos','aplicar la semejanza y el teorema de Pitágoras','relacionar los conceptos geométricos con situaciones reales'],
   hard:['recordar y aplicar las fórmulas de áreas y volúmenes','justificar propiedades geométricas','trazar figuras con precisión'],
-  act:['practicar problemas de áreas y volúmenes con dibujos a escala','elaborar un resumen de fórmulas con ejemplos','trazar figuras con regla y compás cada semana']}}},
+  fam:['practicar problemas de áreas y volúmenes con medidas reales de objetos de casa','revisar juntos un resumen de fórmulas con ejemplos','pedirle que trace figuras con regla y compás dos veces por semana','resolver dos problemas de geometría al día y explicar el procedimiento']}}},
  {id:'tri',label:'Trigonometría',comps:['forma'],ov:{forma:{
   skills:['aplicar razones trigonométricas en triángulos rectángulos','resolver triángulos con ángulos notables','usar la circunferencia trigonométrica','resolver problemas de alturas y distancias','relacionar las razones trigonométricas con situaciones reales'],
   hard:['recordar las razones trigonométricas','resolver problemas de ángulos de elevación y depresión','usar los ángulos notables'],
-  act:['aplicar la tabla de razones notables con ejercicios cortos','resolver problemas de alturas y distancias con esquemas','llevar una lista de sus errores comunes para evitarlos']}}},
+  fam:['repasar cada día la tabla de razones trigonométricas notables','resolver problemas de alturas con un dibujo y un esquema','llevar una lista de los errores más comunes y revisarla antes de cada práctica','medir la sombra de un objeto y calcular su altura aplicando lo aprendido']}}},
  {id:'his',label:'Historia',comps:['hist']},
  {id:'bio',label:'Biología',comps:['indaga','explica'],ov:{explica:{
   skills:['explicar la estructura y el funcionamiento de los seres vivos','relacionar los órganos y sistemas con sus funciones','describir la célula y la diversidad de los seres vivos','analizar las relaciones entre los seres vivos y su ambiente','usar el vocabulario biológico con precisión'],
   hard:['reconocer las funciones de los órganos y sistemas','diferenciar los niveles de organización de los seres vivos','usar el vocabulario biológico'],
-  act:['elaborar esquemas rotulados de cada sistema','repasar los conceptos biológicos con tarjetas de preguntas','observar su entorno y registrar seres vivos y sus características']}}},
+  fam:['elaborar esquemas rotulados de cada sistema del cuerpo y repasarlos juntos','observar plantas o insectos del entorno y registrar sus características','pedirle que explique con sus palabras una función del cuerpo humano cada día','repasar los conceptos de biología con tarjetas de preguntas']}}},
  {id:'geog',label:'Geografía',comps:['espacio']},
  {id:'ct',label:'Ciencia y Tecnología',comps:['indaga','explica','tecno']},
  {id:'pl',label:'Plan Lector',comps:['lee'],ov:{lee:{
   skills:['comprender las lecturas del plan lector','reconocer personajes, ambiente y hechos principales','deducir el mensaje de la obra leída','dar su opinión sobre lo leído con argumentos','leer con fluidez y entonación'],
   hard:['identificar los hechos principales de la obra','deducir el mensaje de la lectura','opinar con argumentos sobre la obra'],
-  act:['leer veinte minutos al día y contar lo leído','elaborar una ficha con personajes y hechos principales','comentar con su familia lo que más le gustó del libro']}}},
+  fam:['leer 20 minutos diarios el libro del plan lector y comentar juntos lo leído al terminar','pedirle que elabore una ficha con los personajes y los hechos principales de cada capítulo','conversar sobre qué mensaje deja el libro y si está de acuerdo con las decisiones de los personajes','pedirle que cuente la historia como si se la narrara a otra persona que no la conoce']}}},
  {id:'rm',label:'Raz. Matemático',comps:['cant','reg'],ov:{cant:{
   skills:['razonar con lógica para resolver acertijos y problemas','identificar patrones y secuencias','resolver problemas con operaciones y fracciones usando estrategias ingeniosas','organizar la información en esquemas y tablas'],
   hard:['interpretar el enunciado y organizar los datos','encontrar la regularidad en una secuencia','elegir la estrategia más rápida'],
-  act:['resolver cada día un problema de ingenio y explicar su estrategia','practicar secuencias y analogías con tiempo controlado','crear sus propios acertijos para compartirlos']},
+  fam:['resolver un problema de ingenio cada día y pedirle que explique cómo lo pensó','jugar juegos de lógica como sudoku o torres de Hanói','pedirle que organice los datos de cada problema en un esquema antes de calcular','crear juntos acertijos numéricos']},
   reg:{skills:['descubrir la regla de formación de series numéricas y gráficas','plantear ecuaciones a partir de situaciones lógicas','completar secuencias y analogías','resolver problemas de edades, móviles y fracciones con esquemas'],
   hard:['hallar la regla de una serie','plantear la ecuación de un problema','completar analogías numéricas'],
-  act:['resolver series y analogías cada día con tiempo controlado','plantear la ecuación de un problema antes de calcular','crear sus propias series para que otros las completen']}}},
+  fam:['completar series numéricas y analogías cada día con un tiempo límite de diez minutos','pedirle que plantee la ecuación de un problema antes de calcular y la explique','crear series para que la familia las complete y comentar cuál fue la regla','resolver juntos un problema de edades o de móviles cada semana usando un esquema']}}},
  {id:'rv',label:'Raz. Verbal',comps:['lee'],ov:{lee:{
   skills:['ampliar su vocabulario y usarlo con precisión','establecer relaciones entre palabras como analogías y sinónimos','comprender textos y reconocer la idea central','completar oraciones y plantear inferencias','identificar el sentido de las palabras según el contexto'],
   hard:['reconocer sinónimos y antónimos','establecer relaciones de analogía','deducir el significado de una palabra por el contexto'],
-  act:['aprender y usar tres palabras nuevas cada día','subrayar las palabras desconocidas y buscarlas en el diccionario','jugar a buscar sinónimos y antónimos']}}},
+  fam:['aprender y usar tres palabras nuevas cada día y anotarlas en un cuaderno','buscar en el diccionario las palabras desconocidas de sus lecturas','jugar a encontrar sinónimos y antónimos durante las comidas','leer juntos una noticia breve y pedirle que explique el significado de las palabras difíciles']}}},
  {id:'ps',label:'Personal Social',comps:['ident','convive']},
  {id:'arte',label:'Arte',comps:['aprecia','crea']},
  {id:'ef',label:'Educación Física',comps:['motric','salud','socio']},
  {id:'qui',label:'Química',comps:['indaga','explica'],ov:{explica:{
   skills:['explicar las propiedades y los cambios de la materia','aplicar los conceptos de átomo, enlace y reacción','balancear ecuaciones químicas sencillas','interpretar la tabla periódica','usar el lenguaje químico con precisión'],
   hard:['balancear ecuaciones químicas','interpretar la tabla periódica','relacionar la estructura de la materia con sus propiedades'],
-  act:['practicar el balanceo de ecuaciones con ejercicios breves','elaborar fichas de los elementos y sus propiedades','repasar la tabla periódica con tarjetas']}}},
+  fam:['practicar el balanceo de cinco ecuaciones químicas por semana','repasar la tabla periódica con tarjetas de elementos','identificar en la cocina cambios de la materia, como disolver o hervir, y explicarlos','resumir cada tema con un esquema y explicárselo a la familia']}}},
  {id:'fis',label:'Física',comps:['indaga','explica'],ov:{explica:{
   skills:['explicar fenómenos físicos con leyes y principios','resolver problemas de movimiento, fuerza y energía','usar unidades y fórmulas con exactitud','interpretar gráficas de movimiento','relacionar los conceptos físicos con situaciones cotidianas'],
   hard:['aplicar las fórmulas con las unidades correctas','interpretar gráficas de movimiento','relacionar conceptos físicos con situaciones reales'],
-  act:['resolver cada día un problema de física con esquema y unidades','elaborar un formulario con ejemplos resueltos','explicar un fenómeno cotidiano usando una ley física']}}},
+  fam:['resolver cada día un problema de física con esquema, datos y unidades','explicar un fenómeno cotidiano usando una ley física','mantener un formulario con ejemplos resueltos y repasarlo antes de cada práctica','medir tiempos y distancias para calcular velocidades']}}},
  {id:'rob',label:'Robótica / IA',comps:['tecno','tic']},
  {id:'ing',label:'Inglés',comps:['ingOral','ingLee','ingEsc']},
  {id:'rel',label:'Religión / Tutoría',comps:['relId','relEnc']},
  {id:'inf',label:'Informática',comps:['tic','autonomo']},
  {id:'mot',label:'Motricidad',comps:['motric'],ov:{motric:{
   skills:['coordinar sus movimientos y mantener el equilibrio','reconocer su cuerpo y sus partes','desplazarse con seguridad y autonomía','realizar actividades de motricidad fina como recortar y trazar','seguir consignas de movimiento'],
-  hard:['coordinar sus movimientos','mantener el equilibrio','seguir consignas de movimiento'],
-  act:['jugar a saltar, correr y trepar con supervisión','realizar cada día actividades de recorte y trazo','practicar juegos de equilibrio']}}},
+  hard:['coordinar sus movimientos al saltar, correr y lanzar','mantener el equilibrio en un solo pie','seguir las consignas de movimiento que da el docente','controlar la fuerza de sus movimientos en los juegos'],
+  fam:['jugar a saltar, correr y trepar con supervisión durante 15 minutos diarios en un espacio seguro','realizar todos los días actividades de recorte, trazo y pintado para fortalecer sus manos','practicar juegos de equilibrio como caminar sobre una línea o saltar en un pie','pedirle que se vista y se calce solo(a) cada mañana para fortalecer su autonomía']}}},
  {id:'lit',label:'Literatura',comps:['lee','escribe'],ov:{lee:{
   skills:['interpretar textos literarios y su sentido','reconocer géneros y recursos literarios','relacionar las obras con su contexto','opinar de manera crítica sobre lo leído'],
-  hard:['reconocer los recursos literarios','interpretar el sentido de una obra','opinar con argumentos sobre lo leído'],
-  act:['leer un fragmento literario al día y comentar su sentido','elaborar fichas de los recursos literarios con ejemplos','comparar dos obras y justificar su preferencia']},
-  escribe:{skills:['crear textos literarios con intención creativa','usar recursos literarios en sus escritos','organizar sus ideas en textos narrativos y poéticos','revisar y mejorar su producción'],
-  hard:['usar recursos literarios al escribir','organizar sus ideas en un texto narrativo','revisar y mejorar sus escritos'],
-  act:['escribir un poema o relato breve cada semana','reescribir sus textos incorporando recursos literarios','leer sus escritos en voz alta para pulirlos']}}},
+  hard:['reconocer los recursos literarios que usa el autor','interpretar el sentido de una obra literaria','opinar con argumentos sobre lo leído en clase'],
+  fam:['leer un poema o fragmento cada día y comentar juntos qué le transmite y por qué','pedirle que identifique en lo que lee metáforas, comparaciones o personificaciones y las anote','conversar sobre una obra comparándola con una situación de su vida y dando razones','visitar una biblioteca y elegir una obra literaria juntos para leerla en dos semanas']},
+  escribe:{skills:['crear textos literarios con intención creativa y voz propia','usar recursos literarios como comparaciones e imágenes en sus escritos','organizar sus ideas en textos narrativos y poéticos con claridad','revisar y mejorar su producción hasta darle un buen acabado'],
+  hard:['usar recursos literarios como la metáfora y la comparación al escribir','organizar sus ideas en un texto narrativo con inicio, nudo y desenlace','revisar y mejorar sus escritos después de leerlos en voz alta','darle un estilo propio a sus textos'],
+  fam:['escribir cada semana un poema o relato corto y leerlo en familia para recibir sugerencias','reescribir sus textos agregando comparaciones o metáforas y comentar el cambio','leer sus escritos en voz alta para corregir lo que suena mal y mejorar su ritmo','llevar un cuaderno de ideas para sus futuros relatos y anotar una frase cada día']}}},
  {id:'len',label:'Lenguaje',comps:['escribe'],ov:{escribe:{
-  skills:['aplicar normas gramaticales y ortográficas','redactar textos coherentes y cohesionados','usar con corrección las categorías gramaticales','emplear los signos de puntuación','revisar su escritura para mejorarla'],
-  hard:['aplicar las reglas de acentuación','emplear los signos de puntuación','concordar sujeto y verbo'],
-  act:['resolver cada día ejercicios breves de ortografía','escribir y corregir un texto corto cada semana','leer en voz alta sus escritos para detectar errores']}}}
+  skills:['aplicar normas gramaticales y ortográficas en sus escritos','redactar textos coherentes y cohesionados','usar con corrección las categorías gramaticales como sustantivos, verbos y adjetivos','emplear los signos de puntuación para dar sentido a sus oraciones','revisar su escritura para mejorarla'],
+  hard:['aplicar las reglas de acentuación en las palabras agudas, graves y esdrújulas','emplear correctamente los signos de puntuación en sus textos','concordar el sujeto con el verbo en sus oraciones','escribir con ortografía las palabras de uso frecuente'],
+  fam:['resolver cada día diez minutos de ejercicios breves de ortografía y tildes y corregirlos juntos','escribir y corregir un texto corto cada semana, marcando con color los errores que encuentre','practicar dictados de diez oraciones dos veces por semana y corregirlos de inmediato','leer sus escritos en voz alta para detectar los errores y las palabras repetidas']}}}
 ];
 const COURSE_BY_ID={}; COURSES.forEach(c=>COURSE_BY_ID[c.id]=c);
 
 // Datos de una competencia dentro de un curso (con ajustes propios del curso si los hay)
 function compData(course,key){
   const base=COMP[key]; const ov=(course.ov&&course.ov[key])||{};
-  return {key,name:base.name,skills:ov.skills||base.skills,hard:ov.hard||base.hard,act:ov.act||base.act,fam:ov.fam||base.fam};
+  return {key,name:base.name,skills:ov.skills||base.skills,hard:ov.hard||base.hard,fam:ov.fam||base.fam};
 }
 
 // ---------- Escala y notas (igual que el registro) ----------
@@ -441,45 +415,29 @@ function trendOf(weeks){
 }
 function trendKey(st){ return trendOf(st.weeks||[])||'stable'; }
 
-// Cada conclusión contiene, sin etiquetas: UN avance concreto + UNA dificultad + UNA sugerencia práctica para casa.
-// 1) Avance concreto (sin escribir la palabra «logro»)
+// Cada conclusión contiene, sin etiquetas, tres partes claras:
+//   1) UN avance concreto · 2) UNA dificultad (con contraste: «sin embargo…») · 3) UNA actividad concreta para casa
 const OPEN={
- AD:['Demuestra un desempeño destacado al {sk}','Evidencia un dominio sobresaliente al {sk}','Supera lo esperado, pues logra {sk}','Destaca por su capacidad para {sk}','Alcanza un nivel excelente al {sk}'],
- A:['Logra {sk}, como se espera para su grado','Alcanza el nivel esperado al {sk}','Evidencia un buen dominio al {sk}','Demuestra capacidad para {sk}','Cumple lo previsto en el bimestre al {sk}'],
- B:['Ha avanzado en su capacidad para {sk}','Muestra progreso al {sk}','Logra parcialmente {sk}','Se acerca al nivel esperado al {sk}','Va desarrollando su capacidad para {sk}'],
- C:['Comienza a {sk}, con ayuda del docente','Muestra un primer avance al {sk}','Ha empezado a {sk}, aunque con apoyo','Presenta un avance inicial al {sk}','Logra, con ayuda, {sk}']
+ AD:['Demuestra un desempeño destacado al {sk}','Se destaca por su capacidad para {sk}','Supera lo esperado: logra {sk}','Alcanza un nivel excelente: logra {sk}'],
+ A:['Logra {sk}, como se espera para su grado','Ha alcanzado el nivel esperado: logra {sk}','Demuestra un buen dominio al {sk}','Cumple lo previsto en el bimestre, pues logra {sk}'],
+ B:['Ha avanzado en su capacidad para {sk}','Va logrando, poco a poco, {sk}','Logra parcialmente {sk}, aunque con algunos errores','Se acerca al nivel esperado: ya logra {sk} con ayuda'],
+ C:['Con ayuda del docente, comienza a {sk}','Ha iniciado su aprendizaje: logra, con apoyo, {sk}','Muestra un primer avance al {sk}, con ayuda','Presenta un avance inicial: con apoyo logra {sk}']
 };
-// 2) Una dificultad, según la nota y la tendencia de sus notas semanales (sin escribir la palabra «dificultad»)
 const DET={
- up:{hi:['sus notas fueron mejorando semana a semana, aunque aún puede afianzar su capacidad para {hard}','mejoró progresivamente durante el bimestre; su aspecto por reforzar es {hard}','su rendimiento creció semana a semana, pero todavía necesita seguridad para {hard}'],
-     lo:['sus notas fueron mejorando semana a semana, aunque aún le cuesta {hard}','mostró avances durante el bimestre, pero todavía le resulta complicado {hard}','mejoró en las últimas semanas; sin embargo, necesita apoyo para {hard}']},
- down:{hi:['sus notas bajaron en las últimas semanas y debe cuidar su constancia, sobre todo para {hard}','bajó ligeramente su rendimiento al final del bimestre; su aspecto por reforzar es {hard}'],
-     lo:['sus notas bajaron en las últimas semanas y le resulta complicado {hard}','disminuyó su rendimiento al final del bimestre y necesita apoyo para {hard}','sus resultados decayeron en las últimas semanas, y aún le cuesta {hard}']},
- irregular:{hi:['sus resultados alternaron semanas sobresalientes con otras más bajas; debe afianzar su capacidad para {hard}','su rendimiento fue variable y aún puede reforzar su capacidad para {hard}'],
-     lo:['sus resultados fueron variables de una semana a otra y aún le cuesta {hard}','alternó semanas de buen desempeño con otras más bajas y le resulta complicado {hard}','su rendimiento fue irregular y necesita apoyo para {hard}']},
- stable:{hi:['mantuvo un nivel sostenido durante el bimestre, aunque aún puede afianzar su capacidad para {hard}','fue constante en sus evaluaciones semanales; su aspecto por reforzar es {hard}','sus notas se mantuvieron firmes, pero todavía necesita seguridad para {hard}'],
-     lo:['sus notas se mantuvieron en un nivel similar y aún le cuesta {hard}','no mostró cambios notorios en el bimestre y le resulta complicado {hard}','su rendimiento se mantuvo sin avances claros y necesita apoyo para {hard}']}
+ up:{hi:['Mejoró semana a semana; aun así, puede afianzar su capacidad para {hard}','Sus notas subieron durante el bimestre; sin embargo, necesita más seguridad para {hard}'],
+     lo:['Mejoró semana a semana; sin embargo, aún le cuesta {hard}','Mostró avances durante el bimestre; sin embargo, todavía le resulta difícil {hard}','Mejoró en las últimas semanas, pero su principal dificultad es {hard}']},
+ down:{hi:['Sus notas bajaron en las últimas semanas; aun así, debe afianzar su capacidad para {hard}','Bajó un poco su rendimiento al final del bimestre; sin embargo, necesita más seguridad para {hard}'],
+     lo:['Sus notas bajaron en las últimas semanas y su principal dificultad es {hard}','Su rendimiento bajó al final del bimestre y aún le cuesta {hard}','Sus resultados decayeron en las últimas semanas y necesita apoyo para {hard}']},
+ irregular:{hi:['Su rendimiento fue variable de una semana a otra; aun así, puede afianzar su capacidad para {hard}','Alternó semanas muy buenas con otras más bajas; debe afianzar su capacidad para {hard}'],
+     lo:['Su rendimiento fue variable de una semana a otra y su principal dificultad es {hard}','Alternó semanas buenas con otras bajas; sin embargo, aún le cuesta {hard}','Su rendimiento fue irregular y todavía necesita apoyo para {hard}']},
+ stable:{hi:['Sin embargo, aún puede afianzar su capacidad para {hard}','Mantuvo un nivel constante; aun así, necesita más seguridad para {hard}'],
+     lo:['Su principal dificultad es {hard}','Sin embargo, todavía necesita apoyo para {hard}','Sin embargo, aún le cuesta {hard}','Se mantuvo en un nivel similar y su principal dificultad es {hard}']}
 };
-const CONN=['','','','Además, ','Asimismo, ','Por otro lado, '];
-const TAIL={
- AD:['',', sin dejar de destacar entre sus compañeros',', con gran autonomía'],
- A:['',', con buen ritmo de trabajo',', con posibilidad de alcanzar el nivel destacado'],
- B:['',', y con refuerzo puede alcanzar el nivel esperado',', pero con práctica constante puede mejorar'],
- C:['',', por lo que requiere acompañamiento cercano',', por lo que requiere refuerzo constante para avanzar']
-};
-function tailPool(nivel,nota){
-  const p=TAIL[nivel].slice();
-  if(nivel==='A'&&nota>=16) p.push(', y está próximo a alcanzar el nivel destacado');
-  if(nivel==='B'&&nota>=12.5) p.push(', y está próximo a alcanzar el nivel esperado');
-  if(nivel==='C'&&nota<=7) p.push(', por lo que necesita apoyo permanente');
-  return p;
-}
-// 3) Una sugerencia práctica para realizar en casa
 const RECF={
- AD:['En casa, conviene {fam} para seguir potenciando su talento.','Se invita a la familia a {fam}.','La familia puede {fam} para mantener su motivación.','Para casa, se sugiere {fam}.'],
- A:['En casa, se sugiere {fam}.','Se invita a la familia a {fam} para consolidar su avance.','La familia puede {fam}.','Para casa, conviene {fam} con regularidad.'],
- B:['La familia puede {fam} para reforzar lo trabajado en clase.','Se solicita a la familia {fam}.','En casa, es importante {fam}.','Para casa, se sugiere {fam} con constancia.'],
- C:['Se solicita a la familia {fam} con constancia.','En casa, se requiere {fam} de forma frecuente.','El apoyo familiar es clave: se sugiere {fam}.','Para casa, es necesario {fam} con acompañamiento.']
+ AD:['En casa, se recomienda {fam}.','Para seguir potenciando su talento, se sugiere en casa {fam}.','Se sugiere a la familia {fam}.','Una buena práctica en casa es {fam}.'],
+ A:['En casa, se recomienda {fam}.','Para reforzar desde casa, se sugiere {fam}.','Se sugiere a la familia {fam}.','Una buena práctica en casa es {fam}.'],
+ B:['En casa, se recomienda {fam}.','Para reforzar desde casa, se sugiere {fam}.','Se solicita a la familia {fam}.','Una buena práctica en casa es {fam}.'],
+ C:['En casa, es necesario {fam}, con acompañamiento cercano.','Se solicita a la familia {fam} con constancia.','Para reforzar desde casa, se requiere {fam}.','En casa, se recomienda {fam}, con apoyo constante.']
 };
 const CIERRE={
  AD:['Así podrá seguir potenciando su talento en el siguiente bimestre.','Con ello se espera que continúe destacando en el siguiente bimestre.'],
@@ -497,10 +455,7 @@ function buildShort(cd,st,rng){
   const nivel=st.nivel||'B', hi=(nivel==='AD'||nivel==='A');
   const v={sk:pick(rng,cd.skills),hard:pick(rng,cd.hard),fam:pick(rng,cd.fam)};
   const s1=cap(fill(pick(rng,OPEN[nivel]),v))+'.';
-  let det=pick(rng,DET[trendKey(st)][hi?'hi':'lo']);
-  const conn=pick(rng,CONN);
-  det=(conn?conn+det:cap(det))+pick(rng,tailPool(nivel,st.nota));
-  const s2=cap(fill(det,v))+'.';
+  const s2=cap(fill(pick(rng,DET[trendKey(st)][hi?'hi':'lo']),v))+'.';
   const s3=cap(fill(pick(rng,RECF[nivel]),v));
   return [s1,s2,s3].join(' ');
 }
@@ -585,9 +540,9 @@ function buildPrompt(d){
    'REGLAS OBLIGATORIAS:',
    '1. Devuelve ÚNICAMENTE el texto final de la conclusión: sin saludos, sin comillas, sin títulos, sin viñetas y sin explicaciones.',
    '2. Un solo párrafo en español pedagógico del MINEDU Perú, en tercera persona y sin mencionar el nombre del estudiante ni su género (usa verbos sin sujeto, por ejemplo "Logra...", "Necesita...").',
-   '3. Estructura, SIN ETIQUETAS: incluye exactamente UN avance concreto alcanzado en esa competencia, UNA dificultad o aspecto por reforzar (según su nota y la tendencia de sus notas semanales) y UNA sugerencia práctica para realizar en casa con la familia. Ni más ni menos de cada uno. Aunque el nivel sea AD, menciona un aspecto por afianzar.',
+   '3. Estructura en TRES oraciones, SIN ETIQUETAS: (a) la primera expresa UN avance concreto y específico de esta competencia, por ejemplo «Ha logrado…» o «Logra…»; (b) la segunda marca un contraste con UNA dificultad específica según su nota y la tendencia de sus notas semanales, por ejemplo «Sin embargo, aún le cuesta…» o «Su principal dificultad es…»; (c) la tercera propone UNA actividad concreta para casa, con frecuencia o método, por ejemplo «En casa, se recomienda leer juntos 15 minutos diarios y pedirle que cuente lo que entendió». Ni más ni menos de cada uno. Aunque el nivel sea AD, menciona un aspecto por afianzar.',
    '3b. NO uses etiquetas, encabezados ni paréntesis como «Logro:», «Dificultad:», «Recomendación:» o «(dificultad)»: las tres ideas deben ir integradas en la redacción, como un párrafo corrido. Las palabras pueden aparecer solo si fluyen de forma natural en la oración.',
-   '4. Habla solo de habilidades y desempeños propios de esa competencia en ese curso. No escribas el nombre de la competencia ni cites las notas numéricas. Evita frases genéricas válidas para cualquier área.',
+   '4. Sé CONCRETO: nombra habilidades, tareas y actividades reales de ese curso (por ejemplo «deducir el significado de una palabra por el contexto»). Prohibido el relleno y las frases válidas para cualquier área, como «buen ritmo de trabajo», «debe esforzarse más», «seguir mejorando» o «apoyar a su hijo». No escribas el nombre de la competencia ni cites las notas numéricas.',
    '5. Si el docente dio una indicación, inclúyela de forma natural.',
    '6. LONGITUD ESTRICTA: entre 315 y 340 caracteres contando espacios y signos (nunca más de 350).'
   ];
